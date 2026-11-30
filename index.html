@@ -44,6 +44,22 @@ main{padding:24px 28px;max-width:1300px;margin:0 auto}
 .filtrando{display:flex;align-items:center;gap:12px;margin:-8px 0 18px;color:var(--g2);font-size:13px;letter-spacing:.04em}
 .filtrando b{color:var(--preto);font-weight:400}
 .filtrando button{background:none;border:0;border-bottom:1px solid var(--g2);padding:0;color:var(--g1,#414142);cursor:pointer}
+.lpos tbody tr{cursor:pointer}
+.lpos tbody tr:hover td,.lpos tbody tr:focus-visible td{background:#f6f5f7}
+.lpos tbody tr:focus-visible{outline:1px solid var(--preto);outline-offset:-1px}
+.lpos td{padding:13px 14px;vertical-align:middle}
+.lpos .cg{letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.lpos .nm{font-size:14px}
+.lpos .em{color:var(--g1);word-break:break-all}
+.lpos .ind{text-align:right;white-space:nowrap}
+.lpos .mini{font-size:11px;color:var(--g2);margin-left:6px}
+.lpos .seta{color:var(--g2);margin-left:10px;font-size:16px}
+.lpos tr.off td{color:var(--g3)}
+.pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;background:#ececee;color:var(--preto);margin-left:6px}
+.pill.forte{background:var(--preto);color:#fff}
+.caixa.larga{max-width:560px}
+.det .card{border:0;border-radius:6px 6px 0 0}
+.det .rodape{border-top:1px solid var(--linha)}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
 .card{background:#fff;border:1px solid var(--linha);border-radius:6px;overflow:hidden}
 .card.alerta{border-color:var(--preto)}
@@ -123,7 +139,8 @@ body.ro [onclick*="editar("],body.ro [onclick*="editarC("],body.ro [onclick*="or
 .bloqueio{text-align:center;padding:80px 20px;color:var(--g2)}
 .bloqueio b{display:block;color:var(--preto);font-weight:400;font-size:20px;letter-spacing:.12em;margin-bottom:8px}
 .bloqueio .btn{margin-top:20px;display:inline-block;text-decoration:none}
-@media(max-width:600px){header,nav,main{padding-left:16px;padding-right:16px}.grade{grid-template-columns:1fr}.lin{grid-template-columns:1fr}ul.plat li{grid-template-columns:90px 1fr auto}}
+@media(max-width:600px){.lpos thead{display:none}.lpos tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 4px;border-bottom:1px solid var(--linha)}.lpos td{border:0;padding:2px 10px}.lpos .nm{grid-column:1;grid-row:1;font-size:15px}.lpos .cg,.lpos .eqc,.lpos .em{grid-column:1}.lpos .ind{grid-column:2;grid-row:1/span 3;align-self:center}
+header,nav,main{padding-left:16px;padding-right:16px}.grade{grid-template-columns:1fr}.lin{grid-template-columns:1fr}ul.plat li{grid-template-columns:90px 1fr auto}}
 </style>
 <script>if(window.self!==window.top)document.documentElement.classList.add('sc-dentro');</script>
 </head>
@@ -375,8 +392,11 @@ const posicoesOrdenadas = () => {
 };
 
 document.querySelectorAll('#abas button').forEach(b => b.onclick = () => { aba=b.dataset.aba; document.querySelectorAll('#abas button').forEach(x=>x.classList.toggle('ativo',x===b)); render(); });
-function abrir(html){ $('caixa').innerHTML=html; $('modal').classList.add('aberto'); }
-function fechar(){ $('modal').classList.remove('aberto'); }
+let DET = null; // posição aberta no detalhe (o detalhe se atualiza sozinho quando a tela redesenha)
+function abrir(html, det){ DET = det || null; $('caixa').classList.toggle('larga', !!det); $('caixa').innerHTML=html; $('modal').classList.add('aberto'); }
+function fechar(){ DET = null; $('modal').classList.remove('aberto'); }
+function detalheHTML(p){ return `<div class="det">${cardPos(p)}<div class="rodape"><span style="flex:1"></span><button class="btn sec" onclick="fechar()">Fechar</button></div></div>`; }
+function abrirDetalhe(id){ const p = posTime().find(x => x.id === id); if(p) abrir(detalheHTML(p), id); }
 $('modal').onclick = e => { if(e.target.id==='modal') fechar(); };
 async function salvando(btn, fn){ const b = btn; if(b){ b.disabled=true; b._t=b.textContent; b.textContent='Salvando…'; } try{ await fn(); } catch(e){ toast(e.message); } finally{ if(b && document.body.contains(b)){ b.disabled=false; b.textContent=b._t; } } }
 
@@ -416,6 +436,21 @@ function render(){
   document.body.classList.toggle('ro', !!leitura());
   $('quem').textContent = (S.eu.nome||'') + ' · ' + (admin()?'Administração':leitura()?'Diretoria · somente leitura':'Equipe');
   ({posicoes:renderPosicoes, padrao:renderPadrao, sistemas:renderSistemas, compart:renderCompart, historico:renderHistorico, senhas:renderSenhas})[aba]($('app'));
+  if(DET && $('modal').classList.contains('aberto')){ const p = posTime().find(x => x.id === DET); if(p) $('caixa').innerHTML = detalheHTML(p); else fechar(); }
+}
+function nomePos(p){
+  if(p.status==='vaga') return '<span class="tag vaga">Vaga aberta</span>';
+  const n = esc(p.resp || '—');
+  if(p.status==='trein') return `${n} <span class="mini">em treinamento</span>`;
+  if(p.status==='off') return `${n} <span class="mini">desativada</span>`;
+  return n;
+}
+function linhaPos(p){
+  const tr = (p.trocar||[]).length, fa = faltas(p).length;
+  return `<tr class="${p.status==='off'?'off':''}" tabindex="0" onclick='abrirDetalhe(${js(p.id)})' onkeydown='if(event.key==="Enter")abrirDetalhe(${js(p.id)})' title="Ver os acessos">
+    <td class="cg">${esc(p.setor)}</td><td class="nm">${nomePos(p)}</td><td class="eqc">${p.equipe?esc(p.equipe):'<span class="na">—</span>'}</td>
+    <td class="em">${esc(p.email||'—')}</td>
+    <td class="ind">${tr?`<span class="pill forte" title="Senhas para trocar">${tr} a trocar</span>`:''}${fa?`<span class="pill" title="Acessos pendentes para criar ou liberar">${fa} pendente${fa>1?'s':''}</span>`:''}<span class="seta" aria-hidden="true">›</span></td></tr>`;
 }
 function cardPos(p){ return `
     <div class="card ${(p.trocar||[]).length?'alerta':''} ${p.status==='off'?'off':''}">
@@ -458,7 +493,7 @@ function renderPosicoes(app){
     ${admin()?`<button class="btn sec" onclick="$('arquivo').click()">Importar planilha (CSV)</button>`:''}
     <button class="btn" onclick="editar()">+ Nova posição</button>
   </div>
-  ${lista.length?`<div class="grade">${lista.map(cardPos).join('')}</div>`:`<div class="vazio">${posTime().length?(filtroCard?`Nenhuma posição em ${esc(FILTROS_CARD[filtroCard].nome.toLowerCase())}.`:'Nenhuma posição encontrada.'):'Nenhuma posição cadastrada ainda.'+(admin()?' Use "Importar planilha (CSV)" para trazer a planilha ACESSOS SG!.':'')}</div>`}`;
+  ${lista.length?`<div class="tabela"><table class="lpos"><thead><tr><th>Cargo</th><th>Nome</th><th>Equipe</th><th>E-mail</th><th></th></tr></thead><tbody>${lista.map(linhaPos).join('')}</tbody></table></div>`:`<div class="vazio">${posTime().length?(filtroCard?`Nenhuma posição em ${esc(FILTROS_CARD[filtroCard].nome.toLowerCase())}.`:'Nenhuma posição encontrada.'):'Nenhuma posição cadastrada ainda.'+(admin()?' Use "Importar planilha (CSV)" para trazer a planilha ACESSOS SG!.':'')}</div>`}`;
   const b=$('busca'); b.oninput=()=>{ busca=b.value; render(); const n=$('busca'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); };
   $('fSet').onchange=e=>{ filtroSetor=e.target.value; render(); };
   $('fEq').onchange=e=>{ filtroEquipe=e.target.value; render(); };
