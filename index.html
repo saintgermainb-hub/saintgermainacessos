@@ -31,6 +31,8 @@ main{padding:24px 28px;max-width:1300px;margin:0 auto}
 .btn{background:var(--preto);color:#fff;border:0;padding:10px 16px;border-radius:4px;cursor:pointer;letter-spacing:.04em}
 .btn.sec{background:#fff;color:var(--preto);border:1px solid var(--preto)}
 .btn.min{padding:6px 12px;font-size:12px}
+.btn.perigo{background:#a32020;color:#fff;border:0}
+.btn.sec.perigo{background:#fff;color:#a32020;border:1px solid #a32020}
 .btn:hover{opacity:.85}.btn:disabled{opacity:.5;cursor:wait}
 .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-bottom:22px}
 .resumo div{background:#fff;border:1px solid var(--linha);padding:14px 14px;border-radius:6px}
@@ -818,7 +820,7 @@ function editar(id){
     <div class="sep">ACESSOS · informe o usuário de login quando o sistema pedir (ex.: J&amp;T) · deixe a senha em branco para manter a atual · o link de acesso vale para todas as posições que usam o sistema</div>
     ${sistemasOrdenados().map(linha).join('')}
     ${admin()?'<button class="btn sec min" style="justify-self:start" onclick="fechar();novoSistema()">+ Incluir outro sistema</button>':''}
-  </div><div class="rodape"><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick='salvar(${js(id||'')},this)'>Salvar</button></div>`);
+  </div><div class="rodape">${id&&admin()?`<button class="btn sec perigo" onclick='pedeExcluir("p",${js(id)})'>Excluir</button><span style="flex:1"></span>`:''}<button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick='salvar(${js(id||'')},this)'>Salvar</button></div>`);
   document.querySelectorAll('.fTipo,.fVal').forEach(el => el.addEventListener(el.tagName==='SELECT'?'change':'input', atualizaReq));
   atualizaReq();
 }
@@ -895,7 +897,26 @@ function editarC(id){
     <label>E-mail<input id="cEmail" value="${esc(c.email)}"></label>
     <label>Senha<input id="cSenha" autocomplete="off" placeholder="${c.tem?'Manter a senha atual':'Senha'}"></label>
     <label>Link de acesso<input id="cLink" value="${esc(id?linkComp(c):'')}" placeholder="Ex.: https://trello.com/login"></label>
-  </div><div class="rodape"><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick='salvarC(${js(id||'')},this)'>Salvar</button></div>`);
+  </div><div class="rodape">${id&&admin()?`<button class="btn sec perigo" onclick='pedeExcluir("c",${js(id)})'>Excluir</button><span style="flex:1"></span>`:''}<button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick='salvarC(${js(id||'')},this)'>Salvar</button></div>`);
+}
+/* ===== Excluir posição ou conta (só a coordenação) ===== */
+function pedeExcluir(tipo, id){
+  const c = tipo==='c' ? S.compart.find(x=>x.id===id) : null, p = tipo==='p' ? S.posicoes.find(x=>x.id===id) : null;
+  if(!c && !p) return;
+  const nome = c ? c.nome : p.setor + (p.equipe?` (${p.equipe})`:'') + (p.resp?` · ${p.resp}`:'');
+  abrir(`<h3>${c?'EXCLUIR CONTA':'EXCLUIR POSIÇÃO'}</h3><div class="corpo">
+    <p>Excluir <b>${esc(nome)}</b> de vez?</p>
+    <p style="color:var(--g2)">Os logins e senhas guardados nela também serão apagados. Não dá para desfazer. Se for só para tirar de uso, prefira a situação <b>Desativado</b>.</p>
+  </div><div class="rodape"><span style="flex:1"></span><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn perigo" onclick='excluirDeVez(${js(tipo)},${js(id)},this)'>Excluir de vez</button></div>`);
+}
+function excluirDeVez(tipo, id, btn){
+  salvando(btn, async () => {
+    await run('excluir', tipo, id);
+    if(tipo==='c') S.compart = S.compart.filter(x=>x.id!==id); else S.posicoes = S.posicoes.filter(x=>x.id!==id);
+    Object.keys(S.visiveis).filter(k=>k.startsWith((tipo==='c'?'c|':'')+id+(tipo==='c'?'':'|'))).forEach(k=>delete S.visiveis[k]);
+    delete S.cache[tipo==='c'?'c|'+id:id];
+    fechar(); render(); toast('Excluído.');
+  });
 }
 function salvarC(id, btn){
   const c = {id:id||'', nome:$('cNome').value.trim()||'Sem nome', quem:$('cQuem').value.trim(), email:$('cEmail').value.trim()};
