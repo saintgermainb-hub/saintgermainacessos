@@ -228,9 +228,14 @@ function necessarios(setor){
   if(r.tudo){
     const lista = Object.keys(SIS).map(k=>({nome:SIS[k].nome, sis:achaSis(k), comp:!achaSis(k)&&achaComp(k)}));
     S.sistemas.filter(s=>s.ativo && !lista.some(i=>i.sis===s)).forEach(s=>lista.push({nome:s.nome, sis:s}));
-    return lista;
+    return lista.filter(i=>!i.sis || i.sis.ativo);
   }
-  return [...new Set([...todosNomes(), ...r.nomes])].map(itemDe);
+  return [...new Set([...todosNomes(), ...r.nomes])].map(itemDe).filter(i=>!i.sis || i.sis.ativo);
+}
+// Sistema aparece na posição só se estiver ativo e liberado para o setor (sem padrão definido: todos os ativos)
+function liberado(setor, s){
+  if(!s.ativo) return false;
+  const n = necessarios(setor); return !n || n.some(i=>i.sis===s);
 }
 const acessoOk = a => a && a.t!=='na' && (a.t!=='senha' || a.tem || a.v);
 // O que falta criar/liberar numa posição (posições desativadas não contam)
@@ -461,7 +466,7 @@ function cardPos(p){ return `
       ${(p.trocar||[]).length?`<div class="aviso"><span>${p.trocar.length} senha(s) para trocar</span><button onclick='checklist(${js(p.id)})'>Ver lista</button></div>`:''}
       ${faltas(p).length?`<div class="aviso leve"><span>${faltas(p).length} acesso(s) pendente(s) para criar ou liberar</span><button onclick='listaFaltas(${js(p.id)})'>Ver lista</button></div>`:''}
       <div class="info"><span class="email">${esc(p.email)}</span><span class="pessoa">${tagStatus(p)}<button class="ic" title="Trocar responsável" onclick='trocarResp(${js(p.id)})'>${lapis}</button></span></div>
-      <ul class="plat">${sistemasOrdenados().map(s=>linhaAcesso(p,s)).join('')}</ul>
+      <ul class="plat">${sistemasOrdenados().filter(s=>liberado(p.setor,s)).map(s=>linhaAcesso(p,s)).join('')}</ul>
     </div>`; }
 function renderPosicoes(app){
   const presentes = new Set(posTime().map(p=>grupo(p.setor))), setores = ordemSetores().filter(s=>presentes.has(s));
@@ -835,11 +840,11 @@ function atualizaReq(){
   const box = $('reqSetor'); if(!box) return;
   const setor = $('fSetor').value.trim(), n = setor ? necessarios(setor) : null;
   const nomesNec = new Set((n||[]).filter(i=>i.sis).map(i=>i.sis.nome));
-  // Na edição só aparecem os sistemas liberados para o setor (aba "Acessos por setor").
+  // Na edição só aparecem os sistemas ativos e liberados para o setor (aba "Acessos por setor"). Desativado some.
   // Mudou o padrão do setor, muda para todas as posições dele. O que já estava salvo fora do setor continua guardado.
   document.querySelectorAll('.lin[data-n]').forEach(l => {
     const nec = nomesNec.has(l.dataset.n);
-    l.classList.toggle('nec', nec); l.classList.toggle('esc', !setor || (!!n && !nec));
+    l.classList.toggle('nec', nec); l.classList.toggle('esc', !setor || l.classList.contains('off') || (!!n && !nec));
   });
   if(!setor){ box.innerHTML='<span class="na">Selecione o setor para ver os acessos necessários.</span>'; return; }
   if(!n){ box.innerHTML='<span class="na">Este setor não tem padrão de acessos definido. Cadastre os acessos manualmente abaixo.</span>'; return; }
