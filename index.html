@@ -792,7 +792,7 @@ function trocarResp(id){
     ${temSenha?'<label class="ck"><input type="checkbox" id="rTrocar" checked> Se a pessoa mudar, criar lista de senhas para trocar</label>':''}
     <div class="sep">HISTÓRICO DE RESPONSÁVEIS</div>
     ${(p.histResp||[]).length?`<ul class="hist">${p.histResp.map(h=>`<li><span>${esc(h.de||'—')} → ${esc(h.para||'—')}</span><small>${esc(h.quando)}</small></li>`).join('')}</ul>`:'<span class="na">Nenhuma troca registrada ainda.</span>'}
-  </div><div class="rodape"><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick='salvarResp(${js(id)},this)'>Salvar</button></div>`);
+  </div><div class="rodape">${admin()?`<button class="btn sec perigo" onclick='pedeExcluir("p",${js(id)})'>Excluir</button><span style="flex:1"></span>`:''}<button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick='salvarResp(${js(id)},this)'>Salvar</button></div>`);
 }
 function salvarResp(id, btn){
   const p = limpa(S.posicoes.find(x=>x.id===id)), logs=[];
