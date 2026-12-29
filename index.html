@@ -8,994 +8,288 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&display=swap">
 <style>
-:root{--preto:#000;--branco:#fff;--g1:#414142;--g2:#5b5b60;--g3:#aea9b4;--linha:#e6e4e9;--fundo:#f7f7f8}
+:root{--fg:#000;--g1:#414142;--g2:#5b5b60;--g3:#aea9b4;--linha:#e3e1e6;--fundo:#f7f7f8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Questrial',sans-serif;background:var(--fundo);color:var(--preto);font-size:14px}
-button,input,select{font-family:inherit;font-size:inherit}
-header{background:var(--preto);color:var(--branco);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+[hidden]{display:none!important}
+body{font-family:'Questrial','Helvetica Neue',Arial,sans-serif;background:#fff;color:var(--fg);font-size:15px;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+header{background:#000;color:#fff;padding:16px 28px;letter-spacing:.18em}
 html.sc-dentro header{display:none}
-.marca{letter-spacing:.32em;font-size:13px}
-.marca b{font-weight:400;display:block;font-size:20px;letter-spacing:.18em;margin-top:2px}
-.quem{font-size:12px;color:var(--g3);letter-spacing:.06em}
-nav{background:var(--branco);border-bottom:1px solid var(--linha);display:flex;padding:0 28px;gap:4px;overflow-x:auto}
-nav button{background:none;border:0;padding:15px 16px;color:var(--g2);cursor:pointer;border-bottom:2px solid transparent;letter-spacing:.06em;white-space:nowrap}
-nav button.ativo{color:var(--preto);border-color:var(--preto)}
-main{padding:24px 28px;max-width:1300px;margin:0 auto}
-.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
-.barra input,.barra select{border:1px solid var(--linha);background:#fff;padding:10px 12px;border-radius:4px;min-width:190px}
-.barra .esp{flex:1}
-.btn{background:var(--preto);color:#fff;border:0;padding:10px 16px;border-radius:4px;cursor:pointer;letter-spacing:.04em}
-.btn.sec{background:#fff;color:var(--preto);border:1px solid var(--preto)}
-.btn.min{padding:6px 12px;font-size:12px}
-.btn.perigo{background:#a32020;color:#fff;border:0}
-.btn.sec.perigo{background:#fff;color:#a32020;border:1px solid #a32020}
-.btn:hover{opacity:.85}.btn:disabled{opacity:.5;cursor:wait}
-.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-bottom:22px}
-.resumo div{background:#fff;border:1px solid var(--linha);padding:14px 14px;border-radius:6px}
-.resumo div.dest{background:var(--preto);border-color:var(--preto);color:#fff}.resumo div.dest small{color:var(--g3)}
-.resumo small{color:var(--g2);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.resumo b{display:block;font-weight:400;font-size:26px;margin-top:4px}
-.resumo div[data-f]{cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.resumo div[data-f]:hover{border-color:var(--g2)}
-.resumo div[data-f].sel{border-color:var(--preto);box-shadow:inset 0 -3px 0 var(--preto)}
-.resumo div.dest[data-f].sel{box-shadow:inset 0 -3px 0 var(--g3)}
-.filtrando{display:flex;align-items:center;gap:12px;margin:-8px 0 18px;color:var(--g2);font-size:13px;letter-spacing:.04em}
-.filtrando b{color:var(--preto);font-weight:400}
-.filtrando button{background:none;border:0;border-bottom:1px solid var(--g2);padding:0;color:var(--g1,#414142);cursor:pointer}
-.lpos tbody tr{cursor:pointer}
-.lpos tbody tr:hover td,.lpos tbody tr:focus-visible td{background:#f6f5f7}
-.lpos tbody tr:focus-visible{outline:1px solid var(--preto);outline-offset:-1px}
-.lpos td{padding:13px 14px;vertical-align:middle}
-.lpos .cg{letter-spacing:.06em;text-transform:uppercase;font-size:12px}
-.lpos .nm{font-size:14px}
-.lpos .em{color:var(--g1);overflow-wrap:anywhere}
-.lpos .eqc{white-space:nowrap}
-.lpos .ind{text-align:right;white-space:nowrap}
-.lpos .mini{font-size:11px;color:var(--g2);margin-left:6px}
-.lpos .seta{color:var(--g2);margin-left:10px;font-size:16px}
-.lpos tr.off td{color:var(--g3)}
-.pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;background:#ececee;color:var(--preto);margin-left:6px}
-.pill.forte{background:var(--preto);color:#fff}
-.caixa.larga{max-width:560px}
-.det .card{border:0;border-radius:6px 6px 0 0}
-.det .rodape{border-top:1px solid var(--linha)}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--linha);border-radius:6px;overflow:hidden}
-.card.alerta{border-color:var(--preto)}
-.card.off{opacity:.55}.card.off .topo{background:var(--g2)}
-.topo{background:var(--preto);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.topo span{letter-spacing:.08em}
-.eq{font-size:10px;letter-spacing:.14em;color:var(--g3);border:1px solid var(--g2);padding:3px 7px;border-radius:3px;margin-left:8px;white-space:nowrap}
-.topo button{background:none;border:1px solid var(--g2);color:var(--g3);padding:4px 10px;border-radius:3px;cursor:pointer;font-size:12px}
-.info{padding:12px 16px;border-bottom:1px solid var(--linha);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.email{color:var(--g1);font-size:13px;word-break:break-all}
-.pessoa{display:flex;align-items:center;gap:6px}
-.tag{font-size:11px;padding:4px 9px;border-radius:20px;letter-spacing:.04em;white-space:nowrap}
-.tag.ativo{background:#ececee;color:var(--preto)}
-.tag.trein{background:var(--g3);color:#fff}
-.tag.vaga{background:var(--preto);color:#fff}
-.tag.off{background:#fff;color:var(--g2);border:1px solid var(--g3)}
-.aviso{background:var(--g1);color:#fff;font-size:12px;padding:9px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.aviso.leve{background:#ececee;color:var(--preto)}.aviso.leve button{background:var(--preto);color:#fff}
-.req{background:var(--fundo);border:1px solid var(--linha);border-radius:4px;padding:12px 14px;display:grid;gap:6px}
-.req .r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
-.req .ok{color:var(--g2);font-size:12px}.req .falta{font-size:11px;padding:3px 8px;border-radius:20px;background:var(--preto);color:#fff;white-space:nowrap}.req .nc{font-size:11px;padding:3px 8px;border-radius:20px;border:1px solid var(--g3);color:var(--g2);white-space:nowrap}
-.lin.esc{display:none}
-.lin.nec>span:first-child{color:var(--preto)}.lin.nec>span:first-child::after{content:' · necessário';color:var(--g2);font-size:11px}
-.aviso button{background:#fff;color:var(--preto);border:0;padding:4px 10px;border-radius:3px;cursor:pointer;font-size:12px}
-ul.plat{list-style:none}
-ul.plat li{display:grid;grid-template-columns:110px 1fr auto;align-items:center;padding:8px 16px;border-bottom:1px solid #f1f0f3;gap:8px;font-size:13px}
-ul.plat li:last-child{border:0}
-ul.plat li.off{background:#fafafb}
-ul.plat li.off .nome,ul.plat li.off .senha,ul.plat li.off .via{color:var(--g3)}
-.nome{color:var(--g2)}
-.senha{letter-spacing:.06em;word-break:break-all}
-.senha.oculta{letter-spacing:.2em;color:var(--g3)}
-.via{color:var(--g2);font-size:12px}
-.cred{display:grid;gap:2px;min-width:0}
-.cred .usr{font-size:12px;color:var(--g1);word-break:break-all}
-.cred .usr b{font-weight:400;color:var(--g2);letter-spacing:.06em;font-size:10px;margin-right:4px}
-.na{color:var(--g3);font-size:12px}
-.pendente{text-decoration:line-through;text-decoration-color:var(--g3)}
-.acoes{display:flex;gap:4px;align-items:center}
-.ic{background:none;border:1px solid var(--linha);border-radius:3px;width:28px;height:26px;cursor:pointer;display:grid;place-items:center;color:var(--g1);flex:none}
-.ic:hover{border-color:var(--preto);color:var(--preto)}
-.ic:disabled{opacity:.3;cursor:default}
-.ic svg{width:14px;height:14px}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linha)}
-th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--linha);font-size:13px}
-th{background:var(--preto);color:#fff;font-weight:400;letter-spacing:.08em;font-size:12px}
-tr.off td{color:var(--g3)}
-.tabela{overflow-x:auto}
-.vazio{padding:50px;text-align:center;color:var(--g2);background:#fff;border:1px solid var(--linha);border-radius:6px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:10}
-.modal.aberto{display:flex}
-.caixa{background:#fff;border-radius:6px;width:100%;max-width:640px}
-.caixa h3{font-weight:400;background:var(--preto);color:#fff;padding:16px 20px;letter-spacing:.1em;border-radius:6px 6px 0 0}
-.corpo{padding:20px;display:grid;gap:12px}
-.corpo label{font-size:12px;color:var(--g2);display:grid;gap:5px}
-.corpo label.ck{display:flex;align-items:center;gap:8px;color:var(--preto);font-size:13px}
-.corpo label.ck input{width:auto}
-.corpo input,.corpo select{border:1px solid var(--linha);padding:9px 10px;border-radius:4px;width:100%}
-.lin{display:grid;grid-template-columns:110px 130px 1fr 1fr 1fr;gap:8px;align-items:center}
-.lin.off span{color:var(--g3)}
-.senhas-grupo{border:1px solid var(--linha);border-radius:4px;padding:10px 14px;display:grid;gap:6px}
-.senhas-grupo .sub{display:grid;gap:4px;padding-left:24px}
-.senhas-grupo .sub label.ck{color:var(--g1);font-size:12px}
-a.lnk{color:inherit;text-decoration:none;border-bottom:1px solid var(--g3)}a.lnk:hover{color:var(--preto);border-color:var(--preto)}
-a.lnk .seta{font-size:10px;margin-left:3px;color:var(--g2)}
-body.ro [onclick*="editar("],body.ro [onclick*="editarC("],body.ro [onclick*="ordemModal("],body.ro [onclick*="concluir("],body.ro [onclick*="trocarResp("],body.ro [onclick*="novoSistema("]{display:none!important}
-.restrita{color:var(--g3);font-size:12px;letter-spacing:.04em}
-.sep{font-size:11px;letter-spacing:.12em;color:var(--g2);border-top:1px solid var(--linha);padding-top:12px}
-.rodape{padding:14px 20px;border-top:1px solid var(--linha);display:flex;justify-content:flex-end;gap:8px}
-.check li,.hist li{list-style:none;display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linha);font-size:13px}
-.hist li{justify-content:space-between;color:var(--g1)}
-.hist small{color:var(--g3)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--preto);color:#fff;padding:11px 20px;border-radius:4px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+nav{border-bottom:1px solid var(--linha);display:flex;padding:0 28px;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;padding:15px 14px;color:var(--g2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--fg);border-color:var(--fg)}
+main{padding:26px 28px 70px;max-width:1120px;margin:0 auto}
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.barra .cresce{flex:1 1 220px}
+input,select{border:1px solid var(--g3);background:#fff;padding:11px 12px;border-radius:6px;width:100%;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.btn{background:#000;color:#fff;border:1px solid #000;padding:10px 18px;border-radius:6px;cursor:pointer;min-height:44px}
+.btn.sec{background:#fff;color:#000}
+.btn.min{min-height:36px;padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.txt{background:none;border:0;color:var(--g2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0}
+.txt.perigo{color:#a32020}
+h2{font-weight:400;font-size:20px}
+h3{font-weight:400;font-size:15px;color:var(--g2);margin:0 0 12px}
+.mut{color:var(--g2);font-size:13px;line-height:1.5}
+.grupo{margin-bottom:32px}
+.pastas{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px 14px}
+.pasta{position:relative;text-align:left;background:var(--fundo);border:1px solid var(--linha);border-radius:0 8px 8px 8px;padding:18px 16px;margin-top:9px;cursor:pointer;min-height:86px}
+.pasta::before{content:"";position:absolute;left:-1px;top:-10px;width:44%;height:10px;background:inherit;border:1px solid var(--linha);border-bottom:0;border-radius:6px 6px 0 0}
+.pasta:hover,.pasta:hover::before{border-color:var(--g2);background:#f1f0f3}
+.pasta b{display:block;font-weight:400;font-size:17px;margin-bottom:5px}
+.pasta span{color:var(--g1);font-size:14px;overflow-wrap:anywhere}
+.pasta.vaga span{color:var(--g2)}
+.vazio{padding:44px 20px;text-align:center;color:var(--g2);border:1px dashed var(--g3);border-radius:8px;line-height:1.6}
+.vazio b{display:block;color:var(--fg);font-weight:400;font-size:18px;margin-bottom:6px}
+.lista{border:1px solid var(--linha);border-radius:8px;overflow:hidden}
+.item{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--linha)}
+.item:last-child{border-bottom:0}
+.item .cresce{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.item.off{color:var(--g2)}
+.ac{display:grid;grid-template-columns:minmax(100px,.8fr) minmax(0,2fr) minmax(0,1.3fr) auto;gap:8px 16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--linha)}
+.ac:last-child{border-bottom:0}
+.ac .campo{display:flex;align-items:center;gap:6px;min-width:0}
+.ac .campo>span{overflow-wrap:anywhere;min-width:0}
+.rot{display:none;color:var(--g2);font-size:12px;width:52px;flex:none}
+.ic{flex:none;width:36px;height:36px;display:grid;place-items:center;background:#fff;border:1px solid var(--linha);border-radius:6px;cursor:pointer}
+.ic:hover{border-color:#000}
+.ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a.lnk{color:inherit;text-underline-offset:4px;text-decoration-color:var(--g3)}
+a.lnk:hover{text-decoration-color:currentColor}
+dialog{border:0;border-radius:10px;padding:0;margin:auto;width:min(820px,calc(100% - 24px));max-height:calc(100% - 24px);color:inherit}
+dialog.peq{width:min(480px,calc(100% - 24px))}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:24px;display:grid;gap:18px}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.form{display:grid;gap:14px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;color:var(--g2);font-size:13px}
+label input,label select{color:var(--fg);font-size:15px}
+.rod{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}
+.rod .esq{margin-right:auto}
+.erro{color:#a32020;font-size:13px;min-height:1em}
+.linha2{display:flex;gap:8px}
+.linha2 select,.linha2 input{flex:1;min-width:0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:11px 20px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;border:0;margin:0;inset-block-start:auto}
 .toast.on{opacity:1}
-.ic.girando svg{animation:gira .8s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-.bloqueio{text-align:center;padding:80px 20px;color:var(--g2)}
-.bloqueio b{display:block;color:var(--preto);font-weight:400;font-size:20px;letter-spacing:.12em;margin-bottom:8px}
-.bloqueio .btn{margin-top:20px;display:inline-block;text-decoration:none}
-@media(max-width:600px){.lpos thead{display:none}.lpos tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 4px;border-bottom:1px solid var(--linha)}.lpos td{border:0;padding:2px 10px}.lpos .nm{grid-column:1;grid-row:1;font-size:15px}.lpos .cg,.lpos .eqc,.lpos .em{grid-column:1}.lpos .ind{grid-column:2;grid-row:1/span 3;align-self:center}
-header,nav,main{padding-left:16px;padding-right:16px}.grade{grid-template-columns:1fr}.lin{grid-template-columns:1fr}ul.plat li{grid-template-columns:90px 1fr auto}}
+@media(max-width:680px){nav,main{padding-left:16px;padding-right:16px}.pastas{grid-template-columns:1fr 1fr}.duas{grid-template-columns:1fr}.dlg{padding:18px}
+.ac{grid-template-columns:1fr auto}.ac .campo{grid-column:1/-1}.ac .nm{grid-row:1}.ac .ed{grid-row:1;grid-column:2}.rot{display:block}.ac .campo .ic:first-of-type{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 <script>if(window.self!==window.top)document.documentElement.classList.add('sc-dentro');</script>
 </head>
 <body>
-<header>
-  <div class="marca">SAINT GERMAIN<b>ACESSOS</b></div>
-  <div class="quem" id="quem"></div>
-</header>
-<nav id="abas" hidden>
-  <button class="ativo" data-aba="posicoes">POSIÇÕES</button>
-  <button data-aba="padrao">ACESSOS POR SETOR</button>
-  <button data-aba="sistemas">SISTEMAS</button>
-  <button data-aba="compart">CONTAS COMPARTILHADAS</button>
-  <button data-aba="historico">HISTÓRICO</button>
-  <button data-aba="senhas" id="abaSenhas" hidden>QUEM VÊ SENHAS</button>
-</nav>
-<main id="app"><div class="bloqueio">Carregando…</div></main>
-
-<div class="modal" id="modal"><div class="caixa" id="caixa"></div></div>
-<input type="file" id="arquivo" accept=".csv" hidden onchange="importar(event)">
-<div class="toast" id="toast"></div>
-
+<header>ACESSOS</header>
+<nav id="abas" role="tablist" hidden></nav>
+<main id="app"><div class="vazio">Carregando…</div></main>
+<dialog id="dP"><div class="dlg" id="dPc"></div></dialog>
+<dialog id="dF" class="peq"><form class="dlg" id="dFc" method="dialog"></form></dialog>
+<div class="toast" id="toast" role="status" popover="manual"></div>
 <script>
-/* ===== Configuração ===== */
-const API = 'https://script.google.com/macros/s/AKfycbwQPyL6HaJGebsEyQjYYmc6zqh4hLRFYrwD4fWBntIb6zAwH9YzUIVMlMosWojUa-U/exec'; // link do app do Apps Script "Saint Center · Acessos" (termina em /exec)
+{
+const API = 'https://script.google.com/macros/s/AKfycbwQPyL6HaJGebsEyQjYYmc6zqh4hLRFYrwD4fWBntIb6zAwH9YzUIVMlMosWojUa-U/exec'; // Apps Script "Saint Center · Acessos" — veja servidor/Codigo.gs
+const SC_API = 'https://script.google.com/macros/s/AKfycbyWR9ceeCuNbgk_yjyzn-8mCQwCgpSVpFrn3gvsS2HGniMxP14pNNmVIRXLGqP8_F3g/exec';
 const SC_CENTER = 'https://saintgermainb-hub.github.io/saintcenter/';
-const EQUIPES = ['Equipe 01','Equipe 02'];
-
-/* ===== Padrão de acessos por setor =====
-   Nomes alternativos (al) servem para reconhecer o sistema como ele está cadastrado na aba Sistemas. */
-const SIS = {
-  google:{nome:'Conta Google',al:['google','contagoogle','gmail']}, bling:{nome:'Bling',al:['bling']},
-  desk:{nome:'SaintDesk',al:['saintdesk']}, nuvem:{nome:'Nuvem',al:['nuvem','nuvemshop']}, slack:{nome:'Slack',al:['slack']},
-  wms:{nome:'WMS Saint',al:['wmsexpedicao','wms','wmssaint','wsmsaint']}, jt:{nome:'J&T',al:['j&t','jt','transportadoraj&t']},
-  estoca:{nome:'Estoca',al:['estoca']}, mandae:{nome:'Mandaê',al:['mandae']}, anjun:{nome:'Anjun',al:['anjun']},
-  correios:{nome:'Correios',al:['correios']}, frete:{nome:'FreteBarato',al:['fretebarato']}, total:{nome:'Total',al:['total','totalexpress']},
-  loggi:{nome:'Loggi',al:['loggi']}, trocas:{nome:'SaintTrocas',al:['sainttrocas','saintrocas']},
-  primie:{nome:'Laboratório Primie',al:['laboratorioprimie','primie']}, iguacu:{nome:'Laboratório Iguaçu',al:['laboratorioiguacu','iguacu']},
-  repro:{nome:'Laboratório Repro',al:['laboratoriorepro','repro']},
-  ml:{nome:'Mercado Livre',al:['mercadolivre']},
-  ra:{nome:'Reclame Aqui',al:['reclameaqui','reclameaquiadm','reclameaquisuporte']}, procon:{nome:'Procon',al:['procon']},
-  whatsjur:{nome:'WhatsApp grupo Jurídico',al:['whatsappgrupojuridico','whatsappjuridico','grupojuridico']},
-  igsg:{nome:'Instagram SG',al:['instagramsg','instagramsaintgermain']}, iguana:{nome:'Instagram Uana',al:['instagramuana','uana']}, tiktok:{nome:'TikTok',al:['tiktok','tiktokshop']}, shopee:{nome:'Shopee',al:['shopee','shope']}
-};
-const TODOS = ['google','bling','desk','nuvem','slack'];
-const TRANSP = ['wms','jt','estoca','mandae','anjun','correios','frete','total','loggi'];
-// ordem = ordem da lista de setores no cadastro
-const PADRAO = [
-  {setor:'Coordenação', tudo:true, chaves:['coordenacao']},
-  {setor:'Supervisão', tudo:true, chaves:['supervisao']},
-  {setor:'Líder', tudo:true, chaves:['lider','lideranca']},
-  {setor:'Ticket Transporte', sis:TRANSP, chaves:['tickettransporte']},
-  {setor:'Torre de Controle', sis:TRANSP, chaves:['torredecontrole'], obs:'mesmo acesso de Ticket Transporte'},
-  {setor:'Trocas & Devoluções', sis:['trocas'], chaves:['trocas&devolucoes','trocasedevolucoes','trocaedevolucao','trocasdevolucoes']},
-  {setor:'Personalizados', sis:['primie','iguacu','repro'], chaves:['personalizados','lentes','suportelentes']},
-  {setor:'Marketplace', sis:['ml','tiktok','shopee'], chaves:['marketplace']},
-  {setor:'Customer Success', sis:['ra','procon','whatsjur','igsg','iguana'], chaves:['customersuccess','cs']},
-  {setor:'Suporte Comercial', sis:['trocas','estoca'], chaves:['suportecomercial']},
-  {setor:'Live', sis:[], chaves:['live'], obs:'acessos específicos a definir'}
-];
-const regraDe = setor => { const n=norm(setor); return PADRAO.find(r=>r.chaves.includes(n)); };
-const achaSis = k => S.sistemas.find(s=>SIS[k].al.includes(norm(s.nome)));
-const achaComp = k => S.compart.find(c=>SIS[k].al.some(a=>norm(c.nome).startsWith(a)));
-// Lista do que o setor precisa: [{nome, sis (cadastrado ou undefined)}]
-// Edições do padrão feitas na aba "Acessos por setor" (salvas para todos) têm prioridade sobre o padrão de fábrica
-const nomeSis = k => SIS[k].nome;
-const todosNomes = () => (S.padraoCfg && S.padraoCfg.dados.__todos) || TODOS.map(nomeSis);
-function regraEfetiva(r){
-  const o = S.padraoCfg && S.padraoCfg.dados[r.setor];
-  return o ? {...r, tudo:!!o.tudo, nomes:o.sis||[], editado:true} : {...r, nomes:(r.sis||[]).map(nomeSis)};
-}
-// Transforma um nome de acesso no item usado na conferência (sistema cadastrado ou conta compartilhada)
-function itemDe(nome){
-  const k = Object.keys(SIS).find(k=>SIS[k].nome===nome);
-  if(k){ const sis=achaSis(k); return {nome, sis, comp:!sis&&achaComp(k)}; }
-  const sis = S.sistemas.find(s=>norm(s.nome)===norm(nome));
-  return {nome, sis, comp:!sis && S.compart.find(c=>norm(c.nome).startsWith(norm(nome)))};
-}
-function necessarios(setor){
-  const r0 = regraDe(setor); if(!r0) return null;
-  const r = regraEfetiva(r0);
-  if(r.tudo){
-    const lista = Object.keys(SIS).map(k=>({nome:SIS[k].nome, sis:achaSis(k), comp:!achaSis(k)&&achaComp(k)}));
-    S.sistemas.filter(s=>s.ativo && !lista.some(i=>i.sis===s)).forEach(s=>lista.push({nome:s.nome, sis:s}));
-    return lista.filter(i=>!i.sis || i.sis.ativo);
-  }
-  return [...new Set([...todosNomes(), ...r.nomes])].map(itemDe).filter(i=>!i.sis || i.sis.ativo);
-}
-// Sistema aparece na posição só se estiver ativo e liberado para o setor (sem padrão definido: todos os ativos)
-function liberado(setor, s){
-  if(!s.ativo) return false;
-  const n = necessarios(setor); return !n || n.some(i=>i.sis===s);
-}
-const acessoOk = a => a && a.t!=='na' && (a.t!=='senha' || a.tem || a.v);
-// O que falta criar/liberar numa posição (posições desativadas não contam)
-function faltas(p){
-  if(p.status==='off') return [];
-  const n = necessarios(p.setor); if(!n) return [];
-  return n.filter(i=>!i.comp && (!i.sis || !acessoOk((p.acessos||{})[i.sis.nome])));
-}
-
-const S = { token:'', eu:null, sistemas:[], posicoes:[], compart:[], hist:[], visiveis:{}, cache:{}, carregando:'' };
-let aba='posicoes', busca='', filtroSetor='', filtroEquipe='', filtroCard='';
-// Cards do resumo clicáveis: cada um filtra a lista de posições logo abaixo (clicar de novo limpa)
-const FILTROS_CARD = {
-  time:   {nome:'Total do time hoje', ok:p=>(p.status==='ativo'||p.status==='trein') && String(p.resp||'').trim()},
-  ativas: {nome:'Posições ativas',    ok:p=>p.status!=='off'},
-  vagas:  {nome:'Vagas abertas',      ok:p=>p.status==='vaga'},
-  trein:  {nome:'Em treinamento',     ok:p=>p.status==='trein'},
-  off:    {nome:'Desativadas',        ok:p=>p.status==='off'},
-  senhas: {nome:'Senhas a trocar',    ok:p=>(p.trocar||[]).length>0},
-  pend:   {nome:'Acessos pendentes',  ok:p=>faltas(p).length>0}
-};
-function filtrarCard(f){
-  filtroCard = filtroCard===f ? '' : f; render();
-  const g = document.querySelector('.grade, .vazio'); if(filtroCard && g) g.scrollIntoView({behavior:'smooth', block:'start'});
-}
-
-/* ===== Utilidades ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const js = s => esc(JSON.stringify(s));
-const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9&]/g,'');
-const agora = () => new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-const admin = () => S.eu && S.eu.nivel === 'admin';
-// Diretoria e Gerência: veem tudo (inclusive senhas), mas não editam, não mudam e não excluem nada
-const leitura = () => S.eu && S.eu.nivel === 'leitura';
-function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2600); }
-const olho='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-const copia='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-const lapis='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const porNome = (a,b) => String(a.nome).localeCompare(String(b.nome),'pt-BR',{sensitivity:'base',numeric:true});
+const SVG = {
+  olho:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  copia:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+  lapis:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'
+};
+const S = { token:'', eu:null, sistemas:[], pastas:[], equipe:[], logins:null, aba:'pastas', q:'', aberta:'', vistas:{} };
 
-/* ===== Servidor ===== */
-async function call(fn, ...args){
-  if(/COLE_AQUI/.test(API)) throw new Error('O link do servidor do Acessos ainda não foi configurado.');
-  const corpo = JSON.stringify({fn, args});
-  for(let t=0;t<3;t++){
-    try{
-      const r = await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:corpo});
-      const j = await r.json();
-      if(!j.ok){ const er = Object.assign(new Error(j.erro||'Erro inesperado.'),{servidor:true});
-        if(/grava[cç][oõ]es agora/i.test(er.message) && t<2){ await new Promise(ok=>setTimeout(ok,1500)); continue; } throw er; }
-      return j.resultado;
-    }catch(e){ if(e.servidor) throw e; await new Promise(ok=>setTimeout(ok,1200)); }
-  }
-  throw new Error('Sem conexão com o servidor. Verifique a internet e tente de novo.');
+function toast(t){ const e = $('toast'); e.textContent = t; try{ e.hidePopover(); }catch(_){} try{ e.showPopover(); }catch(_){} e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => { e.classList.remove('on'); setTimeout(() => { try{ e.hidePopover(); }catch(_){} }, 250); }, 2800); }
+async function pedir(api, fn, args){
+  const r = await fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:[S.token,...args]})});
+  const j = await r.json(); if(!j.ok) throw Object.assign(new Error(j.erro||'Erro inesperado.'),{servidor:true}); return j.resultado;
 }
 async function run(fn, ...args){
-  try{ return await call(fn, S.token, ...args); }
-  catch(e){
-    if(/sess[aã]o expirou/i.test(e.message)){ try{ window.parent.postMessage({saintCenter:'sessao-expirou'}, location.origin); }catch(_){} bloqueio('SESSÃO EXPIRADA','Entre de novo pelo Saint Center.',true); }
-    throw e;
+  for(let t=0;;t++){
+    try{ return await pedir(API, fn, args); }
+    catch(e){
+      if(e.servidor && /sess[aã]o expirou/i.test(e.message)){ try{ if(parent!==window) parent.postMessage({saintCenter:'sessao-expirou'}, location.origin); }catch(_){} }
+      if(e.servidor) throw e;
+      if(t>=2 || !/^(carregar|historico|senha)$/.test(fn)) throw new Error('Sem conexão com o servidor. Verifique a internet e tente de novo.');
+      await new Promise(ok => setTimeout(ok,1200));
+    }
   }
 }
-function bloqueio(tit, txt, link){
-  $('abas').hidden = true;
-  $('app').innerHTML = `<div class="bloqueio"><b>${esc(tit)}</b>${esc(txt)}${link?`<br><a class="btn" href="${SC_CENTER}" target="_top">Abrir o Saint Center</a>`:''}</div>`;
-}
-// A ordem dos setores fica num registro interno guardado junto com as contas compartilhadas
-// (assim vale para todos que abrem o Acessos). Esse registro não aparece na lista de contas.
-const CONFIG_ORDEM = '⚙ Ordem dos setores (configuração do sistema)';
-const CONFIG_PADRAO = '⚙ Acessos por setor (configuração do sistema)';
-const CONFIG_SENHAS = '⚙ Quem vê senhas (configuração do sistema)';
-const CONFIG_LINKS = '⚙ Links de acesso (configuração do sistema)';
-const ehConfig = c => c.nome===CONFIG_ORDEM || c.nome===CONFIG_PADRAO || c.nome===CONFIG_SENHAS || c.nome===CONFIG_LINKS;
-function aplicar(d){
-  S.eu=d.eu; S.sistemas=d.sistemas; S.posicoes=d.posicoes;
-  const cfg = (d.compart||[]).find(c=>c.nome===CONFIG_ORDEM);
-  let ordem=[]; try{ ordem = cfg ? JSON.parse(cfg.quem||'[]') : []; }catch(_){}
-  S.ordemCfg = cfg ? {id:cfg.id, ordem} : {id:'', ordem:[]};
-  const cp = (d.compart||[]).find(c=>c.nome===CONFIG_PADRAO);
-  let dados={}; try{ dados = cp ? JSON.parse(cp.quem||'{}') : {}; }catch(_){}
-  S.padraoCfg = {id: cp?cp.id:'', dados};
-  const cs = (d.compart||[]).find(c=>c.nome===CONFIG_SENHAS);
-  let lib={}; try{ lib = cs ? JSON.parse(cs.quem||'{}') : {}; }catch(_){}
-  S.senhasCfg = {id: cs?cs.id:'', dados:lib};
-  const cl = (d.compart||[]).find(c=>c.nome===CONFIG_LINKS);
-  let lk={}; try{ lk = cl ? JSON.parse(cl.quem||'{}') : {}; }catch(_){}
-  S.linksCfg = {id: cl?cl.id:'', dados:{sis:lk.sis||{}, comp:lk.comp||{}}};
-  S.compart=(d.compart||[]).filter(c=>!ehConfig(c));
-}
-/* ===== Quem vê senhas =====
-   Coordenação (administração) vê todas. Supervisão e equipe veem os acessos de todas as posições,
-   mas só veem/copiam a SENHA do que a coordenação liberou em "Quem vê senhas".
-   Sem liberação = nenhuma senha visível. */
-const libDe = login => (S.senhasCfg && S.senhasCfg.dados[login]) || {setores:[], pos:[], comp:[]};
-function podeVerSenha(tipo, id){
-  if(admin() || leitura()) return true;
-  const l = libDe(S.eu && S.eu.login);
-  if(tipo==='c') return (l.comp||[]).includes(id);
-  const p = S.posicoes.find(x=>x.id===id); if(!p) return false;
-  return (l.pos||[]).includes(id) || (!ehCompart(p) && (l.setores||[]).includes(grupo(p.setor)));
-}
-const RESTRITA = '<span class="restrita">Senha restrita</span>';
-/* ===== Links de acesso =====
-   Cada sistema (J&T, Correios, Bling...) e cada conta compartilhada pode ter o link de onde se faz o login.
-   Fica salvo no servidor e vale para todos; o nome vira link clicável nos cards e tabelas. */
-function normUrl(u){ u = String(u||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u = 'https://'+u.replace(/^\/+/,''); return u; }
-const linkSis = s => s ? (S.linksCfg.dados.sis[s.id] || '') : '';
-const linkComp = c => c ? (S.linksCfg.dados.comp[c.id] || '') : '';
-const hostDe = u => { try{ return new URL(u).host.replace(/^www\./,''); }catch(_){ return u; } };
-function comLink(textoHtml, url){
-  if(!url || !/^https?:\/\//i.test(url)) return textoHtml;
-  return `<a class="lnk" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="Abrir ${esc(url)}">${textoHtml}<span class="seta">↗</span></a>`;
-}
-async function gravaLinksSis(mapa){ // mapa: {idSistema: url}
-  const dados = {sis:{...S.linksCfg.dados.sis}, comp:{...S.linksCfg.dados.comp}}, logs=[];
-  Object.entries(mapa).forEach(([id,url]) => { if((dados.sis[id]||'')===url) return;
-    const s = S.sistemas.find(x=>x.id===id); if(url) dados.sis[id]=url; else delete dados.sis[id];
-    logs.push({acao: url?'Alterou link de acesso':'Removeu link de acesso', alvo:(s?s.nome:id)+(url?' · '+url:'')}); });
-  if(!logs.length) return;
-  const r = await run('salvarCompart', {id:S.linksCfg.id||'', nome:CONFIG_LINKS, quem:JSON.stringify(dados), email:''}, logs);
-  S.linksCfg = {id:r.id, dados};
-}
-async function gravaLink(tipo, id, url, alvo){
-  const atual = (S.linksCfg.dados[tipo]||{})[id] || '';
-  if(atual === url) return;
-  const dados = {sis:{...S.linksCfg.dados.sis}, comp:{...S.linksCfg.dados.comp}};
-  if(url) dados[tipo][id] = url; else delete dados[tipo][id];
-  const r = await run('salvarCompart', {id:S.linksCfg.id||'', nome:CONFIG_LINKS, quem:JSON.stringify(dados), email:''},
-    [{acao: url?'Alterou link de acesso':'Removeu link de acesso', alvo: alvo + (url?' · '+url:'')}]);
-  S.linksCfg = {id:r.id, dados};
-}
-
-/* ===== Ordem: desativados sempre no final ===== */
-// Sistemas em ordem alfabética (ativos primeiro, desativados no final, também em ordem alfabética)
-const porNome = (a,b) => String(a.nome||'').localeCompare(String(b.nome||''), 'pt-BR', {sensitivity:'base', numeric:true});
-const sistemasOrdenados = () => [...S.sistemas.filter(s=>s.ativo).sort(porNome), ...S.sistemas.filter(s=>!s.ativo).sort(porNome)];
-/* ===== Ordem dos setores =====
-   Setores com o mesmo nome escrito diferente (ex.: "TICKET TRANSPORTE" e "Ticket Transporte") ficam juntos.
-   A ordem escolhida em "Ordem dos setores" fica salva no servidor e vale para todos. */
-// Cadastros de plataforma (logins usados por várias pessoas): aparecem em Contas Compartilhadas, não em Posições
-const SETORES_COMPART = ['mercadolivre','shope','shopee','tiktok','gmail','meta'];
-const ehCompart = p => SETORES_COMPART.includes(norm(p.setor));
-const posTime = () => S.posicoes.filter(p=>!ehCompart(p));
-const grupo = setor => regraDe(setor)?.setor || String(setor||'Sem setor').trim();
-// Hierarquia fixa dos cargos: Diretoria › Gerência › Coordenação › Supervisão › Líder (depois, a equipe)
-const CARGOS = [['diretoria','diretor','diretora','diretoria operacional'],['gerencia','gerente','gerencia operacional'],['coordenacao','coordenador','coordenadora'],['supervisao','supervisor','supervisora'],['lider','lideranca','lideres']];
-const rankCargo = s => { const n = norm(s); return CARGOS.findIndex(c => c.some(k => norm(k)===n)); };
-function ordemSetores(){
-  const salvos = (S.ordemCfg && S.ordemCfg.ordem) || [];
-  const presentes = [...new Set(posTime().map(p=>grupo(p.setor)))];
-  const todos = [...new Set([...PADRAO.map(r=>r.setor), ...presentes])];
-  const lista = [...new Set([...salvos.filter(s=>todos.includes(s)), ...todos])];
-  // Cargos sempre no topo e nesta ordem; a equipe vem depois, na ordem escolhida
-  return [...lista.filter(s=>rankCargo(s)>=0).sort((a,b)=>rankCargo(a)-rankCargo(b)), ...lista.filter(s=>rankCargo(s)<0)];
-}
-const posicoesOrdenadas = () => {
-  const ordem = ordemSetores(), pos = p => ordem.indexOf(grupo(p.setor));
-  // desativados sempre no final; dentro de cada setor, Equipe 01 antes da Equipe 02
-  return posTime().map((p,i)=>({p,i})).sort((a,b) =>
-    (a.p.status==='off')-(b.p.status==='off') || pos(a.p)-pos(b.p) || String(a.p.equipe||'~').localeCompare(String(b.p.equipe||'~')) || a.i-b.i
-  ).map(x=>x.p);
-};
-
-document.querySelectorAll('#abas button').forEach(b => b.onclick = () => { aba=b.dataset.aba; document.querySelectorAll('#abas button').forEach(x=>x.classList.toggle('ativo',x===b)); render(); });
-let DET = null; // posição aberta no detalhe (o detalhe se atualiza sozinho quando a tela redesenha)
-function abrir(html, det){ DET = det || null; $('caixa').classList.toggle('larga', !!det); $('caixa').innerHTML=html; $('modal').classList.add('aberto'); }
-function fechar(){ DET = null; $('modal').classList.remove('aberto'); }
-function detalheHTML(p){ return `<div class="det">${cardPos(p)}<div class="rodape"><span style="flex:1"></span><button class="btn sec" onclick="fechar()">Fechar</button></div></div>`; }
-function abrirDetalhe(id){ const p = posTime().find(x => x.id === id); if(p) abrir(detalheHTML(p), id); }
-$('modal').onclick = e => { if(e.target.id==='modal') fechar(); };
-async function salvando(btn, fn){ const b = btn; if(b){ b.disabled=true; b._t=b.textContent; b.textContent='Salvando…'; } try{ await fn(); } catch(e){ toast(e.message); } finally{ if(b && document.body.contains(b)){ b.disabled=false; b.textContent=b._t; } } }
+function aviso(tit, texto, link){ $('abas').hidden = true; $('app').innerHTML = `<div class="vazio"><b>${esc(tit)}</b>${esc(texto)}${link?`<br><br><a class="lnk" href="${SC_CENTER}" target="_top">Abrir o Saint Center</a>`:''}</div>`; }
+const trocar = p => { const i = S.pastas.findIndex(x => x.id===p.id); if(i<0) S.pastas.push(p); else S.pastas[i] = p; };
+const sisDe = id => S.sistemas.find(s => s.id===id);
 
 /* ===== Telas ===== */
-function tagStatus(p){
-  if(p.status==='vaga') return '<span class="tag vaga">Vaga aberta</span>';
-  if(p.status==='off') return `<span class="tag off">Desativado${p.resp?' · '+esc(p.resp):''}</span>`;
-  if(p.status==='trein') return `<span class="tag trein">${esc(p.resp)} · Em treinamento</span>`;
-  return `<span class="tag ativo">${esc(p.resp)||'—'}</span>`;
-}
-function linhaAcesso(p, s){
-  const a = (p.acessos||{})[s.nome]; if(!a) return '';
-  const chave = p.id+'|'+s.nome, pend = (p.trocar||[]).includes(s.nome);
-  let val, bts='';
-  const usr = a.t==='senha' && a.u ? `<span class="usr"><b>USUÁRIO</b>${esc(a.u)}</span>` : '';
-  if(a.t==='senha'){
-    if(!a.tem) val='<span class="na">Senha não cadastrada</span>';
-    else{
-      const v = S.visiveis[chave], car = S.carregando===chave;
-      if(!podeVerSenha('p', p.id)) val = RESTRITA;
-      else{
-      val = `<span class="senha ${v!==undefined?'':'oculta'} ${pend?'pendente':''}">${v!==undefined?esc(v):car?'buscando…':'••••••••'}</span>`;
-      bts = `<button class="ic ${car?'girando':''}" title="Mostrar senha" onclick='mostrar("p",${js(p.id)},${js(s.nome)})'>${olho}</button><button class="ic" title="Copiar senha" onclick='copiar("p",${js(p.id)},${js(s.nome)})'>${copia}</button>`;
-      }
-    }
-  }else if(a.t==='google') val='<span class="via">Acesso pelo Google</span>';
-  else if(a.t==='frete') val='<span class="via">Acesso pelo FreteBarato</span>';
-  else return ''; // "Não se aplica" não aparece no card
-  if(usr){ val = `<div class="cred">${usr}${val}</div>`;
-    bts = `<button class="ic" title="Copiar usuário" onclick='copiarTexto(${js(a.u)}).then(()=>toast("Usuário copiado"))'>${copia}</button>` + bts; }
-  return `<li class="${s.ativo?'':'off'}"><span class="nome">${comLink(esc(s.nome), linkSis(s))}</span>${val}<div class="acoes">${s.ativo?'':'<span class="tag off">Desativado</span>'}${bts}</div></li>`;
-}
+const ABAS = [['pastas','Pastas'],['sistemas','Sistemas e links'],['equipe','Responsáveis'],['historico','Histórico']];
 function render(){
-  $('abas').hidden = false;
-  $('abaSenhas').hidden = !admin();
-  if(aba==='senhas' && !admin()) aba='posicoes';
-  document.body.classList.toggle('ro', !!leitura());
-  $('quem').textContent = (S.eu.nome||'') + ' · ' + (admin()?'Administração':leitura()?'Diretoria · somente leitura':'Equipe');
-  ({posicoes:renderPosicoes, padrao:renderPadrao, sistemas:renderSistemas, compart:renderCompart, historico:renderHistorico, senhas:renderSenhas})[aba]($('app'));
-  if(DET && $('modal').classList.contains('aberto')){ const p = posTime().find(x => x.id === DET); if(p) $('caixa').innerHTML = detalheHTML(p); else fechar(); }
+  const d = S.eu.dona;
+  $('abas').hidden = !d;
+  if(!d) return telaMinha();
+  $('abas').innerHTML = ABAS.map(([k,t]) => `<button type="button" role="tab" data-aba="${k}" aria-selected="${S.aba===k}">${t}</button>`).join('');
+  ({pastas:telaPastas, sistemas:telaSistemas, equipe:telaEquipe, historico:telaHist})[S.aba]();
 }
-function nomePos(p){
-  if(p.status==='vaga') return '<span class="tag vaga">Vaga aberta</span>';
-  const n = esc(p.resp || '—');
-  if(p.status==='trein') return `${n} <span class="mini">em treinamento</span>`;
-  if(p.status==='off') return `${n} <span class="mini">desativada</span>`;
-  return n;
-}
-function linhaPos(p){
-  const tr = (p.trocar||[]).length, fa = faltas(p).length;
-  return `<tr class="${p.status==='off'?'off':''}" tabindex="0" onclick='abrirDetalhe(${js(p.id)})' onkeydown='if(event.key==="Enter")abrirDetalhe(${js(p.id)})' title="Ver os acessos">
-    <td class="cg">${esc(p.setor)}</td><td class="nm">${nomePos(p)}</td><td class="eqc">${p.equipe?esc(p.equipe):'<span class="na">—</span>'}</td>
-    <td class="em">${esc(p.email||'—')}</td>
-    <td class="ind">${tr?`<span class="pill forte" title="Senhas para trocar">${tr} a trocar</span>`:''}${fa?`<span class="pill" title="Acessos pendentes para criar ou liberar">${fa} pendente${fa>1?'s':''}</span>`:''}<span class="seta" aria-hidden="true">›</span></td></tr>`;
-}
-function cardPos(p){ return `
-    <div class="card ${(p.trocar||[]).length?'alerta':''} ${p.status==='off'?'off':''}">
-      <div class="topo"><span>${esc(String(p.setor).toUpperCase())}${p.equipe?`<span class="eq">${esc(p.equipe.toUpperCase())}</span>`:''}</span><button onclick='editar(${js(p.id)})'>Editar</button></div>
-      ${(p.trocar||[]).length?`<div class="aviso"><span>${p.trocar.length} senha(s) para trocar</span><button onclick='checklist(${js(p.id)})'>Ver lista</button></div>`:''}
-      ${faltas(p).length?`<div class="aviso leve"><span>${faltas(p).length} acesso(s) pendente(s) para criar ou liberar</span><button onclick='listaFaltas(${js(p.id)})'>Ver lista</button></div>`:''}
-      <div class="info"><span class="email">${esc(p.email)}</span><span class="pessoa">${tagStatus(p)}<button class="ic" title="Trocar responsável" onclick='trocarResp(${js(p.id)})'>${lapis}</button></span></div>
-      <ul class="plat">${sistemasOrdenados().filter(s=>liberado(p.setor,s)).map(s=>linhaAcesso(p,s)).join('')}</ul>
-    </div>`; }
-function renderPosicoes(app){
-  const presentes = new Set(posTime().map(p=>grupo(p.setor))), setores = ordemSetores().filter(s=>presentes.has(s));
-  const lista = posicoesOrdenadas().filter(p => (!filtroSetor||grupo(p.setor)===filtroSetor) && (!filtroEquipe||(p.equipe||'')===filtroEquipe) && (!busca||(p.setor+' '+(p.resp||'')+' '+(p.email||'')).toLowerCase().includes(busca.toLowerCase())) && (!filtroCard||FILTROS_CARD[filtroCard].ok(p)));
-  // Resumo acompanha os filtros de setor e equipe (sem filtro = time todo)
-  const base = posTime().filter(p => (!filtroSetor||grupo(p.setor)===filtroSetor) && (!filtroEquipe||(p.equipe||'')===filtroEquipe));
-  const cont = st => base.filter(p=>p.status===st).length, pend = base.reduce((s,p)=>s+(p.trocar||[]).length,0);
-  // Pessoas = posições ativas ou em treinamento com nome de responsável
-  const conta = l => l.filter(p=>(p.status==='ativo'||p.status==='trein') && String(p.resp||'').trim()).length;
-  const totalTime = conta(posTime()), filtrado = filtroSetor||filtroEquipe;
-  const aCriar = base.reduce((s,p)=>s+faltas(p).length,0);
-  const sel = f => filtroCard===f ? 'sel' : '';
-  const clk = f => `data-f="${f}" role="button" tabindex="0" title="Ver ${esc(FILTROS_CARD[f].nome.toLowerCase())}" onclick="filtrarCard('${f}')" onkeydown="if(event.key==='Enter')filtrarCard('${f}')"`;
-  app.innerHTML = `
-  <div class="resumo">
-    <div class="dest ${sel('time')}" ${clk('time')}><small>Total do time hoje</small><b>${totalTime}</b></div>
-    ${filtrado?`<div class="${sel('time')}" ${clk('time')}><small>${filtroSetor?'Pessoas no setor':'Pessoas na equipe'}</small><b>${conta(base)}</b></div>`:''}
-    <div class="${sel('ativas')}" ${clk('ativas')}><small>Posições ativas</small><b>${base.length-cont('off')}</b></div>
-    <div class="${sel('vagas')}" ${clk('vagas')}><small>Vagas abertas</small><b>${cont('vaga')}</b></div>
-    <div class="${sel('trein')}" ${clk('trein')}><small>Em treinamento</small><b>${cont('trein')}</b></div>
-    <div class="${sel('off')}" ${clk('off')}><small>Desativadas</small><b>${cont('off')}</b></div>
-    <div class="${sel('senhas')}" ${clk('senhas')}><small>Senhas a trocar</small><b>${pend}</b></div>
-    <div class="${sel('pend')}" ${clk('pend')}><small>Acessos pendentes</small><b>${aCriar}</b></div>
-  </div>
-  ${filtroCard?`<div class="filtrando">Mostrando: <b>${esc(FILTROS_CARD[filtroCard].nome)}</b> · ${lista.length} posição(ões)<button onclick="filtrarCard('${filtroCard}')">Limpar filtro</button></div>`:''}
-  <div class="barra">
-    <input id="busca" placeholder="Buscar setor, pessoa ou e-mail" value="${esc(busca)}">
-    <select id="fSet"><option value="">Todos os setores</option>${setores.map(s=>`<option ${s===filtroSetor?'selected':''}>${esc(s)}</option>`).join('')}</select>
-    <select id="fEq"><option value="">Todas as equipes</option>${EQUIPES.map(e=>`<option ${e===filtroEquipe?'selected':''}>${e}</option>`).join('')}</select>
-    <span class="esp"></span>
-    <button class="btn sec" onclick="ordemModal()">Ordem dos setores</button>
-    ${admin()?`<button class="btn sec" onclick="$('arquivo').click()">Importar planilha (CSV)</button>`:''}
-    <button class="btn" onclick="editar()">+ Nova posição</button>
-  </div>
-  ${lista.length?`<div class="tabela"><table class="lpos"><thead><tr><th>Cargo</th><th>Nome</th><th>Equipe</th><th>E-mail</th><th></th></tr></thead><tbody>${lista.map(linhaPos).join('')}</tbody></table></div>`:`<div class="vazio">${posTime().length?(filtroCard?`Nenhuma posição em ${esc(FILTROS_CARD[filtroCard].nome.toLowerCase())}.`:'Nenhuma posição encontrada.'):'Nenhuma posição cadastrada ainda.'+(admin()?' Use "Importar planilha (CSV)" para trazer a planilha ACESSOS SG!.':'')}</div>`}`;
-  const b=$('busca'); b.oninput=()=>{ busca=b.value; render(); const n=$('busca'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); };
-  $('fSet').onchange=e=>{ filtroSetor=e.target.value; render(); };
-  $('fEq').onchange=e=>{ filtroEquipe=e.target.value; render(); };
-}
-let ordemTemp=[];
-function ordemModal(){ ordemTemp = ordemSetores(); desenhaOrdem(); }
-function desenhaOrdem(){
-  const n = ordemTemp.length;
-  abrir(`<h3>ORDEM DOS SETORES</h3><div class="corpo"><p style="color:var(--g2)">Use as setas para mudar a posição. Ao salvar, a ordem vale para todos que usam o Acessos.</p>
-  <div class="req">${ordemTemp.map((s,i)=>{ const fixo = rankCargo(s)>=0, sobe = i>0 && rankCargo(ordemTemp[i-1])<0;
-    return `<div class="r"><span>${i+1}. ${esc(s)}</span><div class="acoes">${fixo?'<span class="na">Cargo · posição fixa</span>':`
-    <button class="ic" title="Subir" ${sobe?'':'disabled'} onclick="moveSetor(${i},-1)">↑</button><button class="ic" title="Descer" ${i<n-1?'':'disabled'} onclick="moveSetor(${i},1)">↓</button>`}</div></div>`; }).join('')}</div>
-  <p style="color:var(--g2);font-size:12px">Os cargos ficam sempre no topo: Diretoria, Gerência, Coordenação, Supervisão e Líder. Depois vem a equipe.</p></div>
-  <div class="rodape"><button class="btn sec" onclick="padraoOrdem()">Restaurar padrão</button><span style="flex:1"></span><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick="salvaOrdem(this)">Salvar ordem</button></div>`);
-}
-function moveSetor(i, d){ const j=i+d; if(j<0||j>=ordemTemp.length||rankCargo(ordemTemp[i])>=0||rankCargo(ordemTemp[j])>=0) return; [ordemTemp[i],ordemTemp[j]]=[ordemTemp[j],ordemTemp[i]]; desenhaOrdem(); }
-function padraoOrdem(){ const s=S.ordemCfg.ordem; S.ordemCfg.ordem=[]; ordemTemp = ordemSetores(); S.ordemCfg.ordem=s; desenhaOrdem(); }
-function salvaOrdem(btn){
-  const ordem=[...ordemTemp];
-  salvando(btn, async () => {
-    const r = await run('salvarCompart', {id:S.ordemCfg.id||'', nome:CONFIG_ORDEM, quem:JSON.stringify(ordem), email:''}, [{acao:'Alterou ordem dos setores', alvo:ordem.join(' › ')}]);
-    S.ordemCfg = {id:r.id, ordem}; fechar(); render(); toast('Ordem dos setores salva para todos');
-  });
-}
-function renderPadrao(app){
-  const bt = chave => admin()?`<button class="btn sec min" onclick='editarPadrao(${js(chave)})'>Editar</button>`:'';
-  app.innerHTML = `<div class="barra"><span style="color:var(--g2)">Ao criar ou editar uma posição, escolha o setor e o sistema mostra o que precisa ser criado ou liberado. Use "Editar" para mudar os acessos de um setor; a mudança vale para todos.</span></div>
-  <div class="tabela"><table><thead><tr><th>SETOR</th><th>ACESSOS</th><th>POSIÇÕES COM ACESSO PENDENTE</th>${admin()?'<th></th>':''}</tr></thead><tbody>
-  <tr><td>Todos</td><td>${todosNomes().map(esc).join(', ')}</td><td></td>${admin()?`<td>${bt('__todos')}</td>`:''}</tr>
-  ${ordemSetores().map(s=>PADRAO.find(r=>r.setor===s)).filter(Boolean).map(r0=>{ const r=regraEfetiva(r0), pend=posTime().filter(p=>regraDe(p.setor)===r0 && faltas(p).length).length;
-    return `<tr><td>${esc(r.setor)}${r.obs?`<br><small style="color:var(--g2)">${esc(r.obs)}</small>`:''}</td>
-    <td>${r.tudo?'Acesso a tudo':(r.nomes.length?'Todos + '+r.nomes.map(esc).join(', '):'Somente o acesso de todos')}</td><td>${pend||'—'}</td>${admin()?`<td>${bt(r.setor)}</td>`:''}</tr>`;}).join('')}
-  </tbody></table></div>`;
-}
-// Edição do padrão de um setor (ou do "Todos")
-let padraoTemp=null;
-function opcoesAcesso(extra){
-  const nomes = Object.keys(SIS).map(nomeSis);
-  S.sistemas.filter(s=>s.ativo && !Object.keys(SIS).some(k=>SIS[k].al.includes(norm(s.nome)))).forEach(s=>nomes.push(s.nome));
-  (extra||[]).forEach(n=>{ if(!nomes.some(x=>norm(x)===norm(n))) nomes.push(n); });
-  return nomes;
-}
-function editarPadrao(chave){
-  const todos = chave==='__todos', r0 = todos?null:PADRAO.find(r=>r.setor===chave), r = todos?null:regraEfetiva(r0);
-  padraoTemp = {chave, tudo: r?r.tudo:false, sel: todos?[...todosNomes()]:[...r.nomes]};
-  desenhaPadrao();
-}
-function desenhaPadrao(){
-  const t=padraoTemp, todos=t.chave==='__todos', base=todos?[]:todosNomes();
-  const ops = opcoesAcesso(t.sel).filter(n=>!base.includes(n));
-  abrir(`<h3>ACESSOS · ${esc(todos?'TODOS':t.chave.toUpperCase())}</h3><div class="corpo">
-    <p style="color:var(--g2)">${todos?'Acessos que todas as posições precisam ter.':'Além dos acessos de todos ('+base.map(esc).join(', ')+'), marque o que este setor precisa.'}</p>
-    ${todos?'':`<label class="ck"><input type="checkbox" id="pTudo" ${t.tudo?'checked':''} onchange="padraoTemp.tudo=this.checked;desenhaPadrao()"> Acesso a tudo</label>`}
-    ${t.tudo?'':`<div class="req" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">${ops.map(n=>`<label class="ck"><input type="checkbox" data-n="${esc(n)}" ${t.sel.includes(n)?'checked':''} onchange="marcaPadrao(this)"> ${esc(n)}</label>`).join('')}</div>
-    <div style="display:flex;gap:8px"><input id="pNovo" placeholder="Outro acesso (ex.: nova plataforma)"><button class="btn sec min" onclick="novoPadrao()">Incluir</button></div>`}
-  </div><div class="rodape"><button class="btn sec" onclick="padraoFabrica(this)">Voltar ao padrão original</button><span style="flex:1"></span><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick="salvaPadrao(this)">Salvar</button></div>`);
-}
-function marcaPadrao(el){ const n=el.dataset.n, s=padraoTemp.sel; if(el.checked){ if(!s.includes(n)) s.push(n); } else padraoTemp.sel=s.filter(x=>x!==n); }
-function novoPadrao(){ const n=$('pNovo').value.trim(); if(!n) return; if(!padraoTemp.sel.some(x=>norm(x)===norm(n))) padraoTemp.sel.push(n); desenhaPadrao(); }
-async function gravaPadrao(btn, dados, log){
-  await salvando(btn, async () => {
-    const r = await run('salvarCompart', {id:S.padraoCfg.id||'', nome:CONFIG_PADRAO, quem:JSON.stringify(dados), email:''}, [log]);
-    S.padraoCfg = {id:r.id, dados}; fechar(); render(); toast('Acessos do setor salvos para todos');
-  });
-}
-function salvaPadrao(btn){
-  const t=padraoTemp, dados={...S.padraoCfg.dados};
-  if(t.chave==='__todos') dados.__todos=[...t.sel]; else dados[t.chave]={tudo:t.tudo, sis:t.tudo?[]:[...t.sel]};
-  gravaPadrao(btn, dados, {acao:'Alterou acessos do setor', alvo:(t.chave==='__todos'?'Todos':t.chave)+': '+(t.tudo?'acesso a tudo':t.sel.join(', '))});
-}
-function padraoFabrica(btn){
-  const t=padraoTemp, dados={...S.padraoCfg.dados}; delete dados[t.chave];
-  gravaPadrao(btn, dados, {acao:'Voltou acessos do setor ao padrão original', alvo:t.chave==='__todos'?'Todos':t.chave});
-}
-function listaFaltas(id){
-  const p = S.posicoes.find(x=>x.id===id), f = faltas(p);
-  abrir(`<h3>ACESSOS A CRIAR OU LIBERAR</h3><div class="corpo"><p style="color:var(--g2)">${esc(p.setor)}${p.resp?' · '+esc(p.resp):''} — acessos do padrão do setor que ainda não estão cadastrados nesta posição.</p>
-  <div class="req">${f.map(i=>`<div class="r"><span>${esc(i.nome)}</span>${i.sis?'<span class="falta">Criar / liberar</span>':'<span class="nc">Sistema não cadastrado</span>'}</div>`).join('')}</div>
-  ${f.some(i=>!i.sis)?`<p style="color:var(--g2);font-size:12px">"Sistema não cadastrado": inclua o sistema na aba Sistemas para poder registrar o acesso.</p>`:''}
-  </div><div class="rodape"><button class="btn sec" onclick="fechar()">Fechar</button><button class="btn" onclick='fechar();editar(${js(id)})'>Cadastrar acessos</button></div>`);
-}
-function renderSistemas(app){
-  const faltando = Object.keys(SIS).filter(k=>!achaSis(k) && !achaComp(k));
-  app.innerHTML = `<div class="barra"><span style="color:var(--g2)">Sistemas em ordem alfabética. Os desativados continuam guardados e vão automaticamente para o final da lista.</span><span class="esp"></span>${admin()?'<button class="btn" onclick="novoSistema()">+ Novo sistema</button>':''}</div>
-  ${admin()&&faltando.length?`<div class="req" style="margin-bottom:20px"><div class="r"><span style="color:var(--g2)">Sistemas do padrão por setor que ainda não estão cadastrados</span></div>${faltando.map(k=>`<div class="r"><span>${esc(SIS[k].nome)}</span><button class="btn sec min" onclick='incluirPadrao(${js(SIS[k].nome)},this)'>Incluir</button></div>`).join('')}</div>`:''}
-  <div class="tabela"><table><thead><tr><th>SISTEMA</th><th>LINK DE ACESSO</th><th>SITUAÇÃO</th><th>POSIÇÕES COM ACESSO</th>${admin()?'<th></th>':''}</tr></thead><tbody>
-  ${sistemasOrdenados().map(s=>`<tr class="${s.ativo?'':'off'}"><td>${esc(s.nome)}</td><td>${linkSis(s)?comLink(esc(hostDe(linkSis(s))), linkSis(s)):'<span class="na">Sem link</span>'}</td><td>${s.ativo?'<span class="tag ativo">Ativo</span>':'<span class="tag off">Desativado</span>'}</td>
-  <td>${S.posicoes.filter(p=>(p.acessos||{})[s.nome]).length}</td>
-  ${admin()?`<td><div class="acoes"><button class="btn sec min" onclick='renomearSistema(${js(s.id)})'>Editar</button><button class="btn ${s.ativo?'sec':''} min" onclick='alternarSistema(${js(s.id)},this)'>${s.ativo?'Desativar':'Reativar'}</button></div></td>`:''}</tr>`).join('')}
-  </tbody></table></div>`;
-}
-function renderCompart(app){
-  // Linhas das contas compartilhadas cadastradas aqui
-  const linhasC = S.compart.map(c=>{const k='c|'+c.id,v=S.visiveis[k];return `<tr><td>${comLink(esc(c.nome), linkComp(c))}</td><td>${esc(c.quem)||'<span class="na">—</span>'}</td><td>${esc(c.email)||'<span class="na">—</span>'}</td>
-  <td>${!c.tem?'<span class="na">Não cadastrada</span>':!podeVerSenha('c',c.id)?RESTRITA:`<span class="senha ${v!==undefined?'':'oculta'}">${v!==undefined?esc(v):'••••••••'}</span>`}</td>
-  <td><div class="acoes">${c.tem&&podeVerSenha('c',c.id)?`<button class="ic" title="Mostrar senha" onclick='mostrar("c",${js(c.id)})'>${olho}</button><button class="ic" title="Copiar senha" onclick='copiar("c",${js(c.id)})'>${copia}</button>`:''}<button class="ic" title="Editar" onclick='editarC(${js(c.id)})'>${lapis}</button></div></td></tr>`});
-  // Linhas dos acessos de plataforma (Mercado Livre, Shope, TikTok, Gmail, Meta) no mesmo padrão
-  const ordem=['mercadolivre','shope','shopee','tiktok','gmail','meta'];
-  const plat = S.posicoes.filter(ehCompart).sort((a,b)=>ordem.indexOf(norm(a.setor))-ordem.indexOf(norm(b.setor)));
-  const linhasP = plat.flatMap(p=>{
-    const acs = sistemasOrdenados().filter(s=>(p.acessos||{})[s.nome] && p.acessos[s.nome].t!=='na');
-    const linha = s => {
-      const a = s ? p.acessos[s.nome] : null, k = s ? p.id+'|'+s.nome : '', v = s ? S.visiveis[k] : undefined, car = S.carregando===k;
-      const conta = esc(p.setor) + (s && acs.length>1 ? ` · ${esc(s.nome)}` : '');
-      let senha='<span class="na">Não cadastrada</span>', bts='';
-      if(a && a.t==='senha' && a.tem && !podeVerSenha('p', p.id)) senha=RESTRITA;
-      else if(a && a.t==='senha' && a.tem){ senha=`<span class="senha ${v!==undefined?'':'oculta'}">${v!==undefined?esc(v):car?'buscando…':'••••••••'}</span>`;
-        bts=`<button class="ic ${car?'girando':''}" title="Mostrar senha" onclick='mostrar("p",${js(p.id)},${js(s.nome)})'>${olho}</button><button class="ic" title="Copiar senha" onclick='copiar("p",${js(p.id)},${js(s.nome)})'>${copia}</button>`; }
-      else if(a && a.t==='google') senha='<span class="via">Acesso pelo Google</span>';
-      else if(a && a.t==='frete') senha='<span class="via">Acesso pelo FreteBarato</span>';
-      if(a && a.t==='senha' && a.u) senha = `<div class="cred"><span class="usr"><b>USUÁRIO</b>${esc(a.u)}</span>${senha}</div>`;
-      return `<tr><td>${comLink(conta, linkSis(s))}</td><td>${esc(p.resp)||'<span class="na">—</span>'}</td><td>${esc(p.email)||'<span class="na">—</span>'}</td><td>${senha}</td>
-      <td><div class="acoes">${bts}<button class="ic" title="Editar" onclick='editar(${js(p.id)})'>${lapis}</button></div></td></tr>`;
-    };
-    return acs.length ? acs.map(linha) : [linha(null)];
-  });
-  const linhas = [...linhasC, ...linhasP];
-  app.innerHTML = `<div class="barra"><span class="esp"></span><button class="btn" onclick="editarC()">+ Nova conta</button></div>
-  ${linhas.length?`<div class="tabela"><table><thead><tr><th>CONTA</th><th>QUEM USA</th><th>E-MAIL</th><th>SENHA</th><th></th></tr></thead><tbody>
-  ${linhas.join('')}
-  </tbody></table></div>`:'<div class="vazio">Nenhuma conta compartilhada cadastrada.</div>'}`;
-}
-async function renderHistorico(app){
-  app.innerHTML = '<div class="vazio">Carregando histórico…</div>';
-  try{ S.hist = await run('historico'); }catch(e){ app.innerHTML=`<div class="vazio">${esc(e.message)}</div>`; return; }
-  if(aba!=='historico') return;
-  app.innerHTML = S.hist.length?`<div class="tabela"><table><thead><tr><th>QUANDO</th><th>QUEM</th><th>AÇÃO</th><th>ONDE</th></tr></thead><tbody>${S.hist.map(h=>`<tr><td>${esc(h.quando)}</td><td>${esc(h.quem)}</td><td>${esc(h.acao)}</td><td>${esc(h.alvo)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="vazio">Nenhuma ação registrada ainda.</div>';
-}
+$('abas').onclick = e => { const b = e.target.closest('[data-aba]'); if(b){ S.aba = b.dataset.aba; render(); } };
 
-/* ===== Tela "Quem vê senhas" (só coordenação) ===== */
-const SC_API = 'https://script.google.com/macros/s/AKfycbyWR9ceeCuNbgk_yjyzn-8mCQwCgpSVpFrn3gvsS2HGniMxP14pNNmVIRXLGqP8_F3g/exec'; // servidor do Saint Center (lista de pessoas)
-let pessoasSC = null, libTemp = null;
-// Ordem das pessoas por cargo: Diretoria › Gerência › Coordenação › Supervisão › Líder › equipe
-const CARGOS_PESSOA = ['diret','geren','coord','superv','lider'];
-const rankPessoa = c => { const n = norm(c).replace(/[^a-z]/g,''); const i = CARGOS_PESSOA.findIndex(k => n.startsWith(k)); return i<0 ? CARGOS_PESSOA.length : i; };
-const ehDiretoria = c => rankPessoa(c) <= 1;
-async function carregaPessoasSC(){
-  const r = await fetch(SC_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'listarPessoas',args:[S.token]})});
-  const j = await r.json(); if(!j.ok) throw new Error(j.erro||'Não foi possível carregar as pessoas do Saint Center.');
-  return j.resultado.filter(p=>p.ativo && p.perms && p.perms.acessos)
-    .sort((a,b)=>rankPessoa(a.cargo)-rankPessoa(b.cargo) || String(a.nome).localeCompare(String(b.nome),'pt-BR',{sensitivity:'base'}));
+function telaMinha(){
+  if(!S.pastas.length) return aviso('Sua pasta ainda não foi liberada', 'Peça para a coordenação ligar a sua pasta ao seu login.');
+  $('app').innerHTML = S.pastas.map(p => `<div class="grupo"><h2>${esc(p.nome)}</h2><p class="mut" style="margin:4px 0 16px">${esc(p.resp||'')}${p.email?`${p.resp?' · ':''}${esc(p.email)}`:''}</p>${listaAcessos(p)}</div>`).join('') + '<p class="mut">Só você e a coordenação veem estas senhas.</p>';
 }
-function resumoLib(l){
-  const n = (l.setores||[]).length, q = (l.pos||[]).length, c = (l.comp||[]).length;
-  if(!n && !q && !c) return '<span class="na">Nenhuma senha liberada</span>';
-  return [n?`Setores: ${(l.setores||[]).map(esc).join(', ')}`:'', q?`${q} posição(ões) avulsa(s)`:'', c?`${c} conta(s) compartilhada(s)`:''].filter(Boolean).join(' · ');
+function telaPastas(){
+  $('app').innerHTML = `<div class="barra"><input class="cresce" id="q" type="search" placeholder="Buscar pasta ou responsável" aria-label="Buscar pasta ou responsável" value="${esc(S.q)}"><button type="button" class="btn" data-a="nova">Nova pasta</button></div><div id="lp"></div>`;
+  $('q').oninput = e => { S.q = e.target.value; gradePastas(); };
+  gradePastas();
 }
-async function renderSenhas(app){
-  if(!pessoasSC){
-    app.innerHTML = '<div class="vazio">Carregando pessoas do Saint Center…</div>';
-    try{ pessoasSC = await carregaPessoasSC(); }catch(e){ app.innerHTML=`<div class="vazio">${esc(e.message)}</div>`; return; }
-    if(aba!=='senhas') return;
-  }
-  const lin = pessoasSC.map(p=>{
-    const dir = ehDiretoria(p.cargo), adm = !dir && p.perms.acessos==='admin';
-    return `<tr><td>${esc(p.nome)}</td><td>${esc(p.cargo)||'<span class="na">—</span>'}</td>
-    <td>${dir?'<span class="via">Diretoria/Gerência · vê todas as senhas · somente leitura</span>':adm?'<span class="via">Administração · vê todas as senhas</span>':resumoLib(libDe(p.login))}</td>
-    <td>${adm||dir?'':`<button class="btn sec min" onclick='editarLib(${js(p.login)})'>Liberar senhas</button>`}</td></tr>`; });
-  app.innerHTML = `<div class="barra"><span style="color:var(--g2)">Todos com acesso ao módulo veem as posições e os acessos. A <b>senha</b> só aparece para o que você liberar aqui. Administração vê e edita tudo. Diretoria e Gerência (pelo cargo no Saint Center) veem tudo, mas não editam.</span></div>
-  ${lin.length?`<div class="tabela"><table><thead><tr><th>PESSOA</th><th>CARGO</th><th>SENHAS LIBERADAS</th><th></th></tr></thead><tbody>${lin.join('')}</tbody></table></div>`
-  :'<div class="vazio">Ninguém além da administração tem acesso ao módulo Acessos. Libere o módulo em Pessoas e acessos, no Saint Center.</div>'}`;
+function gradePastas(){
+  const q = norm(S.q), vivas = S.pastas.filter(p => !p.fora), l = vivas.filter(p => !q || norm(p.nome+' '+(p.resp||'')).includes(q)).sort(porNome);
+  const ordem = ['Supervisão','Suporte','Rastreio'], pos = g => { const i = ordem.indexOf(g); return i<0 ? 99 : i; };
+  const gs = [...new Set(l.map(p => p.grupo))].sort((a,b) => pos(a)-pos(b) || a.localeCompare(b,'pt-BR'));
+  const fora = S.pastas.filter(p => p.fora).sort(porNome);
+  $('lp').innerHTML = (gs.map(g => `<section class="grupo"><h3>${esc(g)}</h3><div class="pastas">${l.filter(p => p.grupo===g).map(p => `<button type="button" class="pasta ${p.resp?'':'vaga'}" data-a="abrir" data-id="${esc(p.id)}"><b>${esc(p.nome)}</b><span>${p.resp?esc(p.resp):'Sem responsável'}</span></button>`).join('')}</div></section>`).join('')
+    || `<div class="vazio">${vivas.length?'Nenhuma pasta com esse nome.':'<b>Nenhuma pasta ainda</b>Clique em Nova pasta para criar a primeira.'}</div>`)
+    + (fora.length && !q ? `<details><summary class="mut" style="cursor:pointer">Pastas excluídas (${fora.length})</summary><div class="lista" style="margin-top:10px">${fora.map(p => `<div class="item"><span class="cresce">${esc(p.nome)}</span><button type="button" class="btn sec min" data-a="recuperar" data-id="${esc(p.id)}">Recuperar</button></div>`).join('')}</div></details>` : '');
 }
-function editarLib(login){
-  const l = libDe(login);
-  libTemp = {login, setores:new Set(l.setores||[]), pos:new Set(l.pos||[]), comp:new Set(l.comp||[])};
-  desenhaLib();
+function listaAcessos(p){
+  const l = (p.acessos||[]).map(a => ({a, s:sisDe(a.sis)})).sort((x,y) => porNome(x.s||{nome:''}, y.s||{nome:''}));
+  if(!l.length) return `<div class="vazio">${S.eu.dona?'Nenhum acesso nesta pasta. Clique em Adicionar acesso.':'Nenhum acesso cadastrado na sua pasta ainda.'}</div>`;
+  return `<div class="lista">${l.map(({a,s}) => { const k = p.id+'|'+a.id, v = S.vistas[k], nome = s?esc(s.nome):'Sistema removido', d = `data-p="${esc(p.id)}" data-id="${esc(a.id)}"`;
+    return `<div class="ac"><div class="nm">${s&&s.link?`<a class="lnk" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer" title="Abrir ${esc(s.link)}">${nome} ↗</a>`:nome}</div>
+      <div class="campo"><span class="rot">E-mail</span><span>${a.usuario?esc(a.usuario):'<span class="mut">Sem e-mail</span>'}</span>${a.usuario?`<button type="button" class="ic" data-a="copu" ${d} aria-label="Copiar e-mail" title="Copiar e-mail">${SVG.copia}</button>`:''}</div>
+      <div class="campo"><span class="rot">Senha</span>${a.tem?`<span>${v!==undefined?esc(v):'••••••••'}</span><button type="button" class="ic" data-a="ver" ${d} aria-label="${v!==undefined?'Esconder':'Mostrar'} senha" title="${v!==undefined?'Esconder':'Mostrar'} senha">${SVG.olho}</button><button type="button" class="ic" data-a="cops" ${d} aria-label="Copiar senha" title="Copiar senha">${SVG.copia}</button>`:'<span class="mut">Sem senha</span>'}</div>
+      <div class="ed">${S.eu.dona?`<button type="button" class="ic" data-a="edac" ${d} aria-label="Editar acesso ${nome}" title="Editar">${SVG.lapis}</button>`:''}</div></div>`; }).join('')}</div>`;
 }
-const rotuloPos = p => esc(String(p.setor).toUpperCase()) + (p.equipe?' · '+esc(p.equipe):'') + (p.resp?' · '+esc(p.resp):p.status==='vaga'?' · Vaga aberta':'');
-function desenhaLib(){
-  const t = libTemp, pessoa = pessoasSC.find(p=>p.login===t.login) || {nome:t.login};
-  const pos = posicoesOrdenadas().filter(p=>p.status!=='off');
-  const grupos = ordemSetores().map(g=>({g, ps:pos.filter(p=>grupo(p.setor)===g)})).filter(x=>x.ps.length);
-  const bloco = ({g, ps}) => { const todo = t.setores.has(g);
-    return `<div class="senhas-grupo"><label class="ck"><input type="checkbox" ${todo?'checked':''} onchange='libSetor(${js(g)},this.checked)'> <b>${esc(g)}</b>&nbsp;<span class="na">(todas as posições, inclusive as novas)</span></label>
-    ${todo?'':`<div class="sub">${ps.map(p=>`<label class="ck"><input type="checkbox" ${t.pos.has(p.id)?'checked':''} onchange='libItem("pos",${js(p.id)},this.checked)'> ${rotuloPos(p)}</label>`).join('')}</div>`}</div>`; };
-  const plat = S.posicoes.filter(ehCompart);
-  const contas = [...S.compart.map(c=>({k:'comp',id:c.id,nome:c.nome})), ...plat.map(p=>({k:'pos',id:p.id,nome:p.setor+(p.resp?' · '+p.resp:'')+(p.email?' · '+p.email:'')}))];
-  abrir(`<h3>SENHAS LIBERADAS · ${esc(String(pessoa.nome).toUpperCase())}</h3><div class="corpo">
-    <p style="color:var(--g2)">Marque o que ${esc(pessoa.nome)} pode ver e copiar a senha. O que não estiver marcado continua aparecendo, mas com a senha restrita.</p>
-    <div class="sep">POSIÇÕES</div>${grupos.map(bloco).join('')}
-    ${contas.length?`<div class="sep">CONTAS COMPARTILHADAS</div><div class="senhas-grupo">${contas.map(c=>`<label class="ck"><input type="checkbox" ${t[c.k].has(c.id)?'checked':''} onchange='libItem(${js(c.k)},${js(c.id)},this.checked)'> ${esc(c.nome)}</label>`).join('')}</div>`:''}
-  </div><div class="rodape"><button class="btn sec" onclick="libNada()">Desmarcar tudo</button><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick="salvaLib(this)">Salvar</button></div>`);
+const opResp = v => { const l = S.equipe.map(e => e.nome); if(v && !l.includes(v)) l.push(v); return `<option value="">Sem responsável</option>${l.sort((a,b)=>a.localeCompare(b,'pt-BR')).map(n => `<option ${n===v?'selected':''}>${esc(n)}</option>`).join('')}<option value="+">Outro nome…</option>`; };
+function desenharPasta(){
+  const p = S.pastas.find(x => x.id===S.aberta); if(!p) return $('dP').close();
+  $('dPc').innerHTML = `<div class="cab"><div><h2>${esc(p.nome)}</h2><div class="mut" style="margin-top:4px">${p.email?esc(p.email):'Sem e-mail'}<br>${p.login?`Aberta por quem entra no Saint Center como <b style="font-weight:400;color:#000">${esc(p.login)}</b>`:'Ainda sem login do Saint Center: só você vê esta pasta'}</div></div><button type="button" class="btn sec min" data-a="fechar">Fechar</button></div>
+    <label>Responsável<select id="pResp">${opResp(p.resp||'')}</select></label>
+    ${listaAcessos(p)}
+    <div class="rod"><button type="button" class="txt esq" data-a="edpasta">Editar pasta</button><button type="button" class="btn" data-a="novoac">Adicionar acesso</button></div>`;
+  $('pResp').onchange = async e => {
+    let v = e.target.value; const sel = e.target;
+    if(v==='+'){ sel.value = p.resp||''; return formPessoa(n => mudarResp(p, n)); }
+    sel.disabled = true; await mudarResp(p, v);
+  };
 }
-function libSetor(g, on){ on ? libTemp.setores.add(g) : libTemp.setores.delete(g);
-  if(on) posTime().filter(p=>grupo(p.setor)===g).forEach(p=>libTemp.pos.delete(p.id)); desenhaLib(); }
-function libItem(k, id, on){ on ? libTemp[k].add(id) : libTemp[k].delete(id); }
-function libNada(){ libTemp.setores.clear(); libTemp.pos.clear(); libTemp.comp.clear(); desenhaLib(); }
-function salvaLib(btn){
-  const t = libTemp, dados = {...S.senhasCfg.dados};
-  const nova = {setores:[...t.setores], pos:[...t.pos], comp:[...t.comp]};
-  if(!nova.setores.length && !nova.pos.length && !nova.comp.length) delete dados[t.login]; else dados[t.login] = nova;
-  const nome = (pessoasSC.find(p=>p.login===t.login)||{}).nome || t.login;
-  salvando(btn, async () => {
-    const r = await run('salvarCompart', {id:S.senhasCfg.id||'', nome:CONFIG_SENHAS, quem:JSON.stringify(dados), email:''},
-      [{acao:'Alterou quem vê senhas', alvo:`${nome}: ${nova.setores.length?nova.setores.join(', '):'nenhum setor inteiro'}${nova.pos.length?` + ${nova.pos.length} posição(ões)`:''}${nova.comp.length?` + ${nova.comp.length} conta(s)`:''}`}]);
-    S.senhasCfg = {id:r.id, dados}; fechar(); render(); toast('Liberação de senhas salva');
-  });
+async function mudarResp(p, nome){
+  const tinha = p.resp, senhas = (p.acessos||[]).some(a => a.tem);
+  try{ trocar(await run('salvarPasta', {id:p.id, resp:nome})); toast(tinha && nome && tinha!==nome && senhas ? 'Responsável trocado. Lembre de trocar as senhas desta pasta.' : 'Responsável salvo'); }
+  catch(e){ toast(e.message); }
+  desenharPasta(); if(S.aba==='pastas') gradePastas();
 }
+$('dP').addEventListener('close', () => { S.aberta = ''; S.vistas = {}; });
 
-/* ===== Senhas =====
-   1º clique num card busca todas as senhas dele de uma vez; os próximos são instantâneos
-   e o histórico é gravado em segundo plano (sem esperar). */
-function alvoDe(tipo, id, sis){ if(tipo==='c'){ const c=S.compart.find(x=>x.id===id); return c?c.nome:''; } const p=S.posicoes.find(x=>x.id===id); return p ? p.setor+(p.equipe?' ('+p.equipe+')':'')+' · '+sis : sis; }
-let filaLog=[], timerLog=null;
-function logFundo(acao, alvo){ filaLog.push({acao, alvo}); clearTimeout(timerLog); timerLog=setTimeout(()=>{ const l=filaLog; filaLog=[]; call('registrarUso', S.token, l).catch(()=>{}); }, 600); }
-async function pegar(tipo, id, sis, acao){
-  if(!podeVerSenha(tipo, id)) throw new Error('Senha restrita. Peça a liberação para a coordenação.');
-  const ck = tipo==='c' ? 'c|'+id : id;
-  if(S.cache[ck] && (tipo==='c' || S.cache[ck][sis]!==undefined)){ logFundo(acao, alvoDe(tipo,id,sis)); return tipo==='c' ? S.cache[ck] : S.cache[ck][sis]; }
-  const k = tipo==='c' ? 'c|'+id : id+'|'+sis;
-  S.carregando = k; render();
+/* ===== Formulários ===== */
+function form(html, aoSalvar){
+  const f = $('dFc'); f.innerHTML = html + '<div class="erro" id="fErro" role="alert"></div>' + f.dataset.rod; $('dF').showModal();
+  f.onsubmit = async e => {
+    e.preventDefault(); const b = $('fSalvar'); b.disabled = true; $('fErro').textContent = '';
+    try{ await aoSalvar(); $('dF').close(); }catch(er){ $('fErro').textContent = er.message; }
+    b.disabled = false;
+  };
+}
+const rodape = (extra, salvar) => $('dFc').dataset.rod = `<div class="rod">${extra||''}<button type="button" class="btn sec" data-a="fecharf">Cancelar</button><button type="submit" class="btn" id="fSalvar">${salvar||'Salvar'}</button></div>`;
+async function carregarLogins(){ if(!S.logins) S.logins = (await pedir(SC_API,'listarPessoas',[])).filter(p => p.ativo).sort(porNome); return S.logins; }
+/* quem ganha uma pasta precisa enxergar o Acessos no menu do Saint Center */
+async function liberarMenu(login){
+  const l = await pedir(SC_API,'listarPessoas',[]), p = l.find(x => x.login===login); if(!p || (p.perms||{}).acessos) return;
+  await pedir(SC_API,'salvarPessoa',[{loginOriginal:p.login,nome:p.nome,login:p.login,email:p.email||'',cargo:p.cargo||'',centerAdmin:!!p.centerAdmin,ativo:p.ativo!==false,perms:Object.assign({},p.perms,{acessos:'equipe'}),senhaInicial:'',enviarEmail:false}]);
+}
+async function formPasta(p){
+  const gs = [...new Set(['Supervisão','Suporte','Rastreio', ...S.pastas.map(x => x.grupo)])];
+  rodape(p?`<button type="button" class="txt perigo esq" data-a="expasta" data-id="${esc(p.id)}">Excluir pasta</button>`:'');
+  form(`<h2>${p?'Editar pasta':'Nova pasta'}</h2><div class="form"><div class="duas"><label>Nome da pasta<input id="fNome" required maxlength="80" placeholder="Suporte 16" value="${esc(p?p.nome:'')}"></label>
+    <label>Grupo<input id="fGrupo" list="lg" maxlength="60" placeholder="Suporte" value="${esc(p?p.grupo:'')}"><datalist id="lg">${gs.map(g=>`<option>${esc(g)}</option>`).join('')}</datalist></label></div>
+    <label>E-mail do acesso<input id="fEmail" type="email" autocomplete="off" maxlength="160" value="${esc(p?p.email:'')}"></label>
+    <label>Login do Saint Center que abre esta pasta<select id="fLogin"><option value="${esc(p?p.login||'':'')}">Carregando…</option></select><span class="mut">Quem entra com esse login vê só esta pasta.</span></label></div>`,
+  async () => {
+    const login = $('fLogin').value, r = await run('salvarPasta', {id:p?p.id:undefined, nome:$('fNome').value, grupo:$('fGrupo').value, email:$('fEmail').value, login});
+    trocar(r); if(login && login!==S.eu.login) await liberarMenu(login).catch(() => toast('Pasta salva. Libere o Acessos para esse login em Pessoas e acessos.'));
+    if(S.aba==='pastas') gradePastas(); if(S.aberta) desenharPasta(); else abrirPasta(r.id);
+  });
   try{
-    if(tipo==='c') S.cache[ck] = await run('verSenha', 'c', id, '', acao==='copiar'?'copiar':'ver');
-    else S.cache[ck] = await run('senhasPosicao', id, sis, acao==='copiar'?'copiar':'ver');
-  }finally{ S.carregando=''; }
-  return tipo==='c' ? S.cache[ck] : (S.cache[ck][sis] ?? '');
+    await carregarLogins(); const at = p ? p.login||'' : '';
+    $('fLogin').innerHTML = `<option value="">Nenhum por enquanto</option>` + S.logins.map(x => `<option value="${esc(x.login)}" ${x.login===at?'selected':''}>${esc(x.login)} · ${esc(x.nome)}</option>`).join('');
+    $('fEmail').onchange = () => { const a = S.logins.find(x => norm(x.email)===norm($('fEmail').value)); if(a && !$('fLogin').value) $('fLogin').value = a.login; };
+  }catch(e){ $('fErro').textContent = 'Não consegui ler os logins do Saint Center.'; }
 }
-async function mostrar(tipo, id, sis){
-  const k = tipo==='c' ? 'c|'+id : id+'|'+sis;
-  if(S.visiveis[k]!==undefined){ delete S.visiveis[k]; render(); return; }
-  try{ S.visiveis[k] = await pegar(tipo, id, sis, 'ver'); }catch(e){ toast(e.message); }
-  render();
+function formAcesso(p, a){
+  const l = S.sistemas.filter(s => s.ativo!==false || (a && a.sis===s.id)).sort(porNome);
+  rodape(a?`<button type="button" class="txt perigo esq" data-a="tirar" data-p="${esc(p.id)}" data-id="${esc(a.id)}">Tirar da pasta</button>`:'');
+  form(`<h2>${a?'Editar acesso':'Adicionar acesso'}</h2><p class="mut">${esc(p.nome)}</p><div class="form"><label>Sistema<select id="fSis" required><option value="">Escolha</option>${l.map(s=>`<option value="${esc(s.id)}" ${a&&a.sis===s.id?'selected':''}>${esc(s.nome)}</option>`).join('')}</select><span class="mut" id="fLink"></span></label>
+    <label>E-mail ou usuário de acesso<input id="fUsu" autocomplete="off" maxlength="200" value="${esc(a?a.usuario:p.email||'')}"></label>
+    <label>Senha<span class="linha2"><input id="fSen" type="password" autocomplete="new-password" maxlength="500" placeholder="${a&&a.tem?'Deixe vazio para manter a atual':''}"><button type="button" class="btn sec" data-a="olhof">Mostrar</button></span></label></div>`,
+  async () => { const sis = $('fSis').value; if(!sis) throw new Error('Escolha o sistema.');
+    trocar(await run('salvarAcesso', p.id, {id:a?a.id:undefined, sis, usuario:$('fUsu').value, senha:$('fSen').value})); if(a) delete S.vistas[p.id+'|'+a.id]; desenharPasta(); toast('Acesso salvo'); });
+  const mostra = () => { const s = sisDe($('fSis').value); $('fLink').textContent = !s ? 'O link vem da aba Sistemas e links.' : s.link || 'Este sistema ainda não tem link. Inclua na aba Sistemas e links.'; };
+  $('fSis').onchange = mostra; mostra();
 }
-function copiarTexto(v){
-  return navigator.clipboard.writeText(v).catch(()=>{ const t=document.createElement('textarea'); t.value=v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); });
+function formSistema(s){
+  rodape();
+  form(`<h2>${s?'Editar sistema':'Novo sistema'}</h2><div class="form"><label>Nome<input id="fNome" required maxlength="80" value="${esc(s?s.nome:'')}"></label><label>Link de acesso<input id="fUrl" maxlength="600" inputmode="url" placeholder="https://" value="${esc(s?s.link||'':'')}"><span class="mut">Você cadastra uma vez. O link aparece em todas as pastas que usam este sistema.</span></label>
+    ${s?`<label>Situação<select id="fAt"><option value="1">Em uso</option><option value="0" ${s.ativo===false?'selected':''}>Fora de uso (não aparece para novos acessos)</option></select></label>`:''}</div>`,
+  async () => { const r = await run('salvarSistema', {id:s?s.id:undefined, nome:$('fNome').value, link:$('fUrl').value, ativo:s?$('fAt').value==='1':true}); const i = S.sistemas.findIndex(x=>x.id===r.id); if(i<0) S.sistemas.push(r); else S.sistemas[i]=r; render(); toast('Sistema salvo'); });
 }
-async function copiar(tipo, id, sis){
-  try{ const v = await pegar(tipo, id, sis, 'copiar'); await copiarTexto(v); toast('Senha copiada'); }catch(e){ toast(e.message); }
-  render();
+function formPessoa(depois){
+  rodape(); form(`<h2>Novo responsável</h2><div class="form"><label>Nome<input id="fNome" required maxlength="80"></label></div>`,
+  async () => { const n = $('fNome').value.trim(); S.equipe = await run('salvarPessoa', n, false); if(depois) await depois(n); else render(); });
 }
+function telaSistemas(){
+  const l = S.sistemas.slice().sort((a,b) => (a.ativo===false)-(b.ativo===false) || porNome(a,b));
+  $('app').innerHTML = `<div class="barra"><p class="mut cresce">Cadastre o link uma única vez. Ao escolher o sistema dentro de uma pasta, o link já vem junto.</p><button type="button" class="btn" data-a="novosis">Novo sistema</button></div><div class="lista">${l.map(s => `<div class="item ${s.ativo===false?'off':''}"><span style="flex:0 1 180px">${esc(s.nome)}${s.ativo===false?' <span class="mut">fora de uso</span>':''}</span><span class="cresce">${s.link?`<a class="lnk" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">${esc(s.link)}</a>`:'<span class="mut">Sem link</span>'}</span><button type="button" class="btn sec min" data-a="edsis" data-id="${esc(s.id)}">${s.link?'Editar':'Incluir link'}</button></div>`).join('')}</div>`;
+}
+function telaEquipe(){
+  $('app').innerHTML = `<div class="barra"><p class="mut cresce">Nomes que aparecem para escolher como responsável de uma pasta.</p><button type="button" class="btn" data-a="novape">Novo responsável</button></div>${S.equipe.length?`<div class="lista">${S.equipe.slice().sort(porNome).map(e => { const ps = S.pastas.filter(p => !p.fora && p.resp===e.nome).sort(porNome).map(p=>p.nome); return `<div class="item"><span style="flex:0 1 180px">${esc(e.nome)}</span><span class="cresce mut">${ps.length?esc(ps.join(', ')):'Sem pasta'}</span><button type="button" class="btn sec min" data-a="tirape" data-id="${esc(e.nome)}">Tirar da lista</button></div>`; }).join('')}</div>`:'<div class="vazio">Nenhum nome ainda.</div>'}`;
+}
+async function telaHist(){
+  $('app').innerHTML = '<div class="vazio">Carregando…</div>'; let l;
+  try{ l = await run('historico'); }catch(e){ $('app').innerHTML = `<div class="vazio">${esc(e.message)}</div>`; return; }
+  if(S.aba!=='historico') return;
+  $('app').innerHTML = l.length?`<div class="lista">${l.map(h => `<div class="item"><span class="mut" style="flex:0 0 130px">${esc(h.quando)}</span><span style="flex:0 1 160px">${esc(h.quem)}</span><span class="cresce">${esc(h.acao)} <span class="mut">${esc(h.alvo)}</span></span></div>`).join('')}</div>`:'<div class="vazio">Nenhum registro ainda.</div>';
+}
+function abrirPasta(id){ S.aberta = id; S.vistas = {}; desenharPasta(); if(!$('dP').open) $('dP').showModal(); }
+const redesenhar = () => S.eu.dona ? desenharPasta() : telaMinha();
+async function copiar(v, m){ try{ await navigator.clipboard.writeText(v); toast(m); }catch(_){ toast('O navegador não deixou copiar. Mostre a senha e copie à mão.'); } }
+/* excluir pede um segundo clique */
+const certeza = b => { if(b.dataset.ok) return true; b.dataset.ok = '1'; b.textContent = 'Clique de novo para confirmar'; return false; };
 
-/* ===== Sistemas ===== */
-function novoSistema(){
-  abrir(`<h3>NOVO SISTEMA</h3><div class="corpo"><label>Nome do sistema<input id="sNome" placeholder="Ex.: Mercado Livre"></label><label>Link de acesso<input id="sLink" placeholder="Ex.: https://www.jtexpress.com.br"></label></div>
-  <div class="rodape"><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick="salvarSistema(null,this)">Incluir</button></div>`);
-  setTimeout(()=>$('sNome').focus(),50);
-}
-function renomearSistema(id){
-  const s = S.sistemas.find(x=>x.id===id);
-  abrir(`<h3>EDITAR SISTEMA</h3><div class="corpo"><label>Nome do sistema<input id="sNome" value="${esc(s.nome)}"></label><label>Link de acesso<input id="sLink" value="${esc(linkSis(s))}" placeholder="Ex.: https://www.jtexpress.com.br"></label>
-  <p style="color:var(--g2);font-size:12px">O link aparece no nome do sistema em todos os cards. Clicando, abre a página de login.</p></div>
-  <div class="rodape"><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick='salvarSistema(${js(id)},this)'>Salvar</button></div>`);
-}
-function salvarSistema(id, btn){
-  const nome = $('sNome').value.trim(); if(!nome){ toast('Digite o nome do sistema'); return; }
-  const link = normUrl($('sLink') ? $('sLink').value : '');
-  const antes = id ? S.sistemas.find(x=>x.id===id) : null;
-  salvando(btn, async () => {
-    if(!antes || antes.nome !== nome){ const d = await run('sistema', id?'renomear':'novo', {id, nome}); aplicar(d); }
-    const s = id ? S.sistemas.find(x=>x.id===id) : S.sistemas.find(x=>norm(x.nome)===norm(nome));
-    if(s) await gravaLink('sis', s.id, link, s.nome);
-    fechar(); render(); toast(id?'Sistema salvo':`${nome} incluído. Cadastre o acesso em "Editar" de cada posição.`);
-  });
-}
-function incluirPadrao(nome, btn){
-  salvando(btn, async () => { const d = await run('sistema','novo',{id:null, nome}); aplicar(d); render(); toast(`${nome} incluído`); });
-}
-function alternarSistema(id, btn){
-  salvando(btn, async () => { const d = await run('sistema','alternar',{id}); aplicar(d); render(); const s=S.sistemas.find(x=>x.id===id); toast(s.ativo?`${s.nome} reativado`:`${s.nome} desativado e movido para o final`); });
-}
-
-/* ===== Posições ===== */
-const NOME_ST = {ativo:'Ativa',trein:'Em treinamento',vaga:'Vaga aberta',off:'Desativado'};
-function mudancas(p, novo, st, equipe, criarLista, logs){
-  if(st==='vaga' && novo && p.status==='vaga') st='ativo'; // preencheu a vaga
-  if(st==='vaga') novo='';
-  const mudouPessoa = novo!==(p.resp||''), mudouStatus = st!==p.status;
-  p.histResp = p.histResp || []; p.trocar = p.trocar || [];
-  if(mudouPessoa){ p.histResp.unshift({de:p.resp||'', para:novo||(st==='vaga'?'Vaga aberta':''), quando:agora()}); logs.push({acao:'Trocou responsável', alvo:`${p.setor}: ${p.resp||'—'} → ${novo||'Vaga aberta'}`}); }
-  if(mudouStatus && !mudouPessoa) logs.push({acao:'Mudou situação', alvo:`${p.setor}: ${NOME_ST[st]}`});
-  if((p.equipe||'')!==equipe){ logs.push({acao:'Mudou equipe', alvo:`${p.setor}: ${p.equipe||'Sem equipe'} → ${equipe||'Sem equipe'}`}); p.equipe=equipe; }
-  let aviso='';
-  if(mudouStatus && st==='off') aviso='Posição desativada e movida para o final da fila';
-  if(mudouPessoa && criarLista!==false && p.resp){ p.trocar = Object.keys(p.acessos||{}).filter(n=>p.acessos[n].t==='senha'&&p.acessos[n].tem); if(p.trocar.length) aviso='Lista de senhas para trocar criada'; }
-  p.resp=novo; p.status=st;
-  return aviso;
-}
-function limpa(p){ const c=JSON.parse(JSON.stringify(p)); Object.values(c.acessos||{}).forEach(a=>{ delete a.tem; }); return c; }
-function trocarResp(id){
-  const p = S.posicoes.find(x=>x.id===id);
-  const op = (v,l) => `<option value="${v}" ${p.status===v?'selected':''}>${l}</option>`;
-  const temSenha = Object.values(p.acessos||{}).some(a=>a.t==='senha'&&a.tem);
-  abrir(`<h3>TROCAR RESPONSÁVEL</h3><div class="corpo">
-    <p style="color:var(--g2)">${esc(p.setor)} · ${esc(p.email)}</p>
-    <label>Nome da responsável<input id="rNome" value="${esc(p.resp)}" placeholder="Nome da pessoa"></label>
-    <label>Equipe<select id="rEquipe"><option value="">Sem equipe</option>${EQUIPES.map(e=>`<option ${p.equipe===e?'selected':''}>${e}</option>`).join('')}</select></label>
-    <label>Situação<select id="rStatus">${op('ativo','Ativa')}${op('trein','Em treinamento')}${op('vaga','Vaga aberta')}${op('off','Desativado')}</select></label>
-    ${temSenha?'<label class="ck"><input type="checkbox" id="rTrocar" checked> Se a pessoa mudar, criar lista de senhas para trocar</label>':''}
-    <div class="sep">HISTÓRICO DE RESPONSÁVEIS</div>
-    ${(p.histResp||[]).length?`<ul class="hist">${p.histResp.map(h=>`<li><span>${esc(h.de||'—')} → ${esc(h.para||'—')}</span><small>${esc(h.quando)}</small></li>`).join('')}</ul>`:'<span class="na">Nenhuma troca registrada ainda.</span>'}
-  </div><div class="rodape">${admin()?`<button class="btn sec perigo" onclick='pedeExcluir("p",${js(id)})'>Excluir</button><span style="flex:1"></span>`:''}<button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick='salvarResp(${js(id)},this)'>Salvar</button></div>`);
-}
-function salvarResp(id, btn){
-  const p = limpa(S.posicoes.find(x=>x.id===id)), logs=[];
-  const aviso = mudancas(p, $('rNome').value.trim(), $('rStatus').value, $('rEquipe').value, $('rTrocar')?.checked, logs);
-  salvando(btn, async () => { await gravarPos(p, logs); fechar(); render(); if(aviso) toast(aviso); });
-}
-async function gravarPos(p, logs){
-  const r = await run('salvarPosicao', p, logs);
-  const i = S.posicoes.findIndex(x=>x.id===r.id);
-  if(i>=0) S.posicoes[i]=r; else S.posicoes.push(r);
-  Object.keys(S.visiveis).filter(k=>k.startsWith(r.id+'|')).forEach(k=>delete S.visiveis[k]); delete S.cache[r.id];
-}
-function editar(id){
-  const p = id ? S.posicoes.find(x=>x.id===id) : {setor:'',equipe:'',resp:'',status:'ativo',email:'',acessos:{}};
-  const op = (v,l,a) => `<option value="${esc(v)}" ${a===v?'selected':''}>${esc(l)}</option>`;
-  const linha = s => { const a=(p.acessos||{})[s.nome]||{t:'vazio'}; return `<div class="lin ${s.ativo?'':'off'}" data-n="${esc(s.nome)}" data-tem="${a.t==='senha'&&a.tem?1:''}"><span>${esc(s.nome)}${s.ativo?'':' (desativado)'}</span>
-    <select data-p="${esc(s.nome)}" class="fTipo">${op('vazio','—',a.t)}${op('senha','Senha',a.t)}${op('google','Pelo Google',a.t)}${op('frete','Pelo FreteBarato',a.t)}${op('na','Não se aplica',a.t)}</select>
-    <input data-p="${esc(s.nome)}" class="fUser" type="text" autocomplete="off" value="${esc(a.u||'')}" placeholder="Usuário">
-    <input data-p="${esc(s.nome)}" class="fVal" type="text" autocomplete="off" placeholder="${a.t==='senha'&&a.tem?'Manter a senha atual':'Senha'}">
-    <input data-p="${esc(s.nome)}" data-sid="${esc(s.id)}" class="fLink" type="text" autocomplete="off" value="${esc(linkSis(s))}" placeholder="Link de acesso"></div>`; };
-  abrir(`<h3>${id?'EDITAR POSIÇÃO':'NOVA POSIÇÃO'}</h3><div class="corpo">
-    <label>Setor<select id="fSetorSel" onchange="trocouSetor()"><option value="">Selecione o setor</option>${ordemSetores().map(s=>PADRAO.find(r=>r.setor===s)).filter(Boolean).map(r=>op(r.setor,r.setor,p.setor)).join('')}${p.setor&&!PADRAO.some(r=>r.setor===p.setor)?`<option value="${esc(p.setor)}" selected>${esc(p.setor)}</option>`:''}<option value="__outro">Outro…</option></select></label>
-    <label id="fSetorOutro" style="display:none">Nome do setor<input id="fSetor" value="${esc(p.setor)}"></label>
-    <label>Equipe<select id="fEquipe"><option value="">Sem equipe</option>${EQUIPES.map(e=>op(e,e,p.equipe)).join('')}</select></label>
-    <label>Responsável<input id="fResp" value="${esc(p.resp)}"></label>
-    <label>Situação<select id="fStatus">${op('ativo','Ativa',p.status)}${op('trein','Em treinamento',p.status)}${op('vaga','Vaga aberta',p.status)}${op('off','Desativado',p.status)}</select></label>
-    <label>E-mail da posição<input id="fEmail" value="${esc(p.email)}"></label>
-    <div class="sep">ACESSOS DO SETOR</div>
-    <div class="req" id="reqSetor"></div>
-    <div class="sep">ACESSOS · informe o usuário de login quando o sistema pedir (ex.: J&amp;T) · deixe a senha em branco para manter a atual · o link de acesso vale para todas as posições que usam o sistema</div>
-    ${sistemasOrdenados().map(linha).join('')}
-    ${admin()?'<button class="btn sec min" style="justify-self:start" onclick="fechar();novoSistema()">+ Incluir outro sistema</button>':''}
-  </div><div class="rodape">${id&&admin()?`<button class="btn sec perigo" onclick='pedeExcluir("p",${js(id)})'>Excluir</button><span style="flex:1"></span>`:''}<button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick='salvar(${js(id||'')},this)'>Salvar</button></div>`);
-  document.querySelectorAll('.fTipo,.fVal').forEach(el => el.addEventListener(el.tagName==='SELECT'?'change':'input', atualizaReq));
-  atualizaReq();
-}
-function trocouSetor(){
-  const v = $('fSetorSel').value, outro = v==='__outro';
-  $('fSetorOutro').style.display = outro ? '' : 'none';
-  if(outro){ $('fSetor').value=''; $('fSetor').focus(); } else $('fSetor').value = v;
-  atualizaReq();
-}
-// Mostra, conforme o setor escolhido, o que já está cadastrado e o que falta criar/liberar
-function atualizaReq(){
-  const box = $('reqSetor'); if(!box) return;
-  const setor = $('fSetor').value.trim(), n = setor ? necessarios(setor) : null;
-  const nomesNec = new Set((n||[]).filter(i=>i.sis).map(i=>i.sis.nome));
-  // Na edição só aparecem os sistemas ativos e liberados para o setor (aba "Acessos por setor"). Desativado some.
-  // Mudou o padrão do setor, muda para todas as posições dele. O que já estava salvo fora do setor continua guardado.
-  document.querySelectorAll('.lin[data-n]').forEach(l => {
-    const nec = nomesNec.has(l.dataset.n);
-    l.classList.toggle('nec', nec); l.classList.toggle('esc', !setor || l.classList.contains('off') || (!!n && !nec));
-  });
-  if(!setor){ box.innerHTML='<span class="na">Selecione o setor para ver os acessos necessários.</span>'; return; }
-  if(!n){ box.innerHTML='<span class="na">Este setor não tem padrão de acessos definido. Cadastre os acessos manualmente abaixo.</span>'; return; }
-  const estado = i => {
-    if(i.comp) return '<span class="ok">✓ Conta compartilhada</span>';
-    if(!i.sis) return '<span class="nc">Sistema não cadastrado</span>';
-    const l = document.querySelector(`.lin[data-n="${CSS.escape(i.sis.nome)}"]`); if(!l) return '<span class="falta">Criar / liberar</span>';
-    const t = l.querySelector('.fTipo').value, v = l.querySelector('.fVal').value;
-    return acessoOk({t, tem:!!l.dataset.tem, v}) && t!=='vazio' ? '<span class="ok">✓ Cadastrado</span>' : '<span class="falta">Criar / liberar</span>';
-  };
-  const linhas = n.map(i=>({i, e:estado(i)})), falta = linhas.filter(x=>!x.e.includes('ok')).length;
-  box.innerHTML = `<div class="r"><span style="color:var(--g2)">${regraDe(setor).tudo?'Liderança e supervisão: acesso a tudo':'Padrão do setor'} · ${n.length} acessos</span><span class="${falta?'falta':'ok'}">${falta?falta+' a criar':'✓ Completo'}</span></div>`
-    + linhas.map(x=>`<div class="r"><span>${esc(x.i.nome)}</span>${x.e}</div>`).join('');
-}
-function salvar(id, btn){
-  const acessos={}, trocadas=[];
-  document.querySelectorAll('.fTipo').forEach(s => { const n=s.dataset.p, t=s.value; if(t==='vazio') return;
-    const v=[...document.querySelectorAll('.fVal')].find(i=>i.dataset.p===n).value;
-    const u=([...document.querySelectorAll('.fUser')].find(i=>i.dataset.p===n)||{value:''}).value.trim();
-    if(t==='senha'){ acessos[n] = v ? {t, v} : {t}; if(u) acessos[n].u = u; if(v) trocadas.push(n); } else acessos[n]={t}; });
-  const setor=$('fSetor').value.trim()||'Sem setor', st=$('fStatus').value, resp=$('fResp').value.trim(), email=$('fEmail').value.trim(), equipe=$('fEquipe').value, logs=[];
-  let p, aviso='';
-  if(id){
-    p = limpa(S.posicoes.find(x=>x.id===id));
-    Object.assign(p, {setor, email, acessos});
-    p.trocar = (p.trocar||[]).filter(n=>!trocadas.includes(n) && acessos[n]);
-    trocadas.length && logs.push({acao:'Alterou senha', alvo:`${setor} · ${trocadas.join(', ')}`});
-    aviso = mudancas(p, resp, st, equipe, true, logs);
-    logs.push({acao:'Editou posição', alvo:setor});
-  }else{
-    p = {setor, equipe, resp: st==='vaga'?'':resp, status:st, email, acessos, trocar:[], histResp:[]};
-    logs.push({acao:'Criou posição', alvo:setor});
-  }
-  const links = {}; document.querySelectorAll('.fLink').forEach(i => { links[i.dataset.sid] = normUrl(i.value); });
-  salvando(btn, async () => { await gravarPos(p, logs); await gravaLinksSis(links); fechar(); render(); if(aviso) toast(aviso); });
-}
-function checklist(id){
-  const p = S.posicoes.find(x=>x.id===id);
-  abrir(`<h3>SENHAS PARA TROCAR</h3><div class="corpo"><p style="color:var(--g2)">${esc(p.setor)} — troque nas plataformas, cadastre a nova senha em "Editar" ou marque aqui.</p><ul class="check">${p.trocar.map(n=>`<li><input type="checkbox" data-n="${esc(n)}"> ${esc(n)}</li>`).join('')}</ul></div>
-  <div class="rodape"><button class="btn sec" onclick="fechar()">Fechar</button><button class="btn" onclick='concluir(${js(id)},this)'>Marcar como trocadas</button></div>`);
-}
-function concluir(id, btn){
-  const p = limpa(S.posicoes.find(x=>x.id===id)), feitos=[...document.querySelectorAll('.check input:checked')].map(c=>c.dataset.n);
-  if(!feitos.length){ fechar(); return; }
-  p.trocar = p.trocar.filter(n=>!feitos.includes(n));
-  salvando(btn, async () => { await gravarPos(p, [{acao:'Confirmou troca de senha', alvo:`${p.setor} · ${feitos.join(', ')}`}]); fechar(); render(); });
-}
-
-/* ===== Contas compartilhadas ===== */
-function editarC(id){
-  const c = id ? S.compart.find(x=>x.id===id) : {nome:'',quem:'',email:''};
-  abrir(`<h3>${id?'EDITAR CONTA':'NOVA CONTA COMPARTILHADA'}</h3><div class="corpo">
-    <label>Conta<input id="cNome" value="${esc(c.nome)}" placeholder="Ex.: Trello Suporte"></label>
-    <label>Quem usa<input id="cQuem" value="${esc(c.quem)}"></label>
-    <label>E-mail<input id="cEmail" value="${esc(c.email)}"></label>
-    <label>Senha<input id="cSenha" autocomplete="off" placeholder="${c.tem?'Manter a senha atual':'Senha'}"></label>
-    <label>Link de acesso<input id="cLink" value="${esc(id?linkComp(c):'')}" placeholder="Ex.: https://trello.com/login"></label>
-  </div><div class="rodape">${id&&admin()?`<button class="btn sec perigo" onclick='pedeExcluir("c",${js(id)})'>Excluir</button><span style="flex:1"></span>`:''}<button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" onclick='salvarC(${js(id||'')},this)'>Salvar</button></div>`);
-}
-/* ===== Excluir posição ou conta (só a coordenação) ===== */
-function pedeExcluir(tipo, id){
-  const c = tipo==='c' ? S.compart.find(x=>x.id===id) : null, p = tipo==='p' ? S.posicoes.find(x=>x.id===id) : null;
-  if(!c && !p) return;
-  const nome = c ? c.nome : p.setor + (p.equipe?` (${p.equipe})`:'') + (p.resp?` · ${p.resp}`:'');
-  abrir(`<h3>${c?'EXCLUIR CONTA':'EXCLUIR POSIÇÃO'}</h3><div class="corpo">
-    <p>Excluir <b>${esc(nome)}</b> de vez?</p>
-    <p style="color:var(--g2)">Os logins e senhas guardados nela também serão apagados. Não dá para desfazer. Se for só para tirar de uso, prefira a situação <b>Desativado</b>.</p>
-  </div><div class="rodape"><span style="flex:1"></span><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn perigo" onclick='excluirDeVez(${js(tipo)},${js(id)},this)'>Excluir de vez</button></div>`);
-}
-function excluirDeVez(tipo, id, btn){
-  salvando(btn, async () => {
-    await run('excluir', tipo, id);
-    if(tipo==='c') S.compart = S.compart.filter(x=>x.id!==id); else S.posicoes = S.posicoes.filter(x=>x.id!==id);
-    Object.keys(S.visiveis).filter(k=>k.startsWith((tipo==='c'?'c|':'')+id+(tipo==='c'?'':'|'))).forEach(k=>delete S.visiveis[k]);
-    delete S.cache[tipo==='c'?'c|'+id:id];
-    fechar(); render(); toast('Excluído.');
-  });
-}
-function salvarC(id, btn){
-  const c = {id:id||'', nome:$('cNome').value.trim()||'Sem nome', quem:$('cQuem').value.trim(), email:$('cEmail').value.trim()};
-  const s = $('cSenha').value; if(s) c.senha = s;
-  const link = normUrl($('cLink').value), antes = id ? S.compart.find(x=>x.id===id) : null;
-  const mudouConta = !antes || s || antes.nome!==c.nome || (antes.quem||'')!==c.quem || (antes.email||'')!==c.email;
-  salvando(btn, async () => {
-    let r = antes;
-    if(mudouConta) r = await run('salvarCompart', c, [{acao: id?(s?'Alterou senha':'Editou conta'):'Criou conta', alvo:c.nome}]);
-    await gravaLink('comp', r.id, link, c.nome);
-    const i = S.compart.findIndex(x=>x.id===r.id); if(i>=0) S.compart[i]=r; else S.compart.push(r);
-    delete S.visiveis['c|'+r.id]; delete S.cache['c|'+r.id]; fechar(); render();
-  });
-}
-
-/* ===== Importação CSV (planilha ACESSOS SG!) ===== */
-function parseCSV(txt){const r=[];let row=[],cel='',q=false;for(let i=0;i<txt.length;i++){const c=txt[i];if(q){if(c==='"'&&txt[i+1]==='"'){cel+='"';i++}else if(c==='"')q=false;else cel+=c}else if(c==='"')q=true;else if(c===','){row.push(cel);cel=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(cel);r.push(row);row=[];cel=''}else cel+=c}if(cel||row.length){row.push(cel);r.push(row)}return r}
-function importar(ev){
-  const f = ev.target.files[0]; ev.target.value=''; if(!f) return;
-  const rd = new FileReader();
-  rd.onload = () => {
-    const linhas = parseCSV(rd.result), hi = linhas.findIndex(l=>l.some(c=>norm(c)==='email'));
-    if(hi<0){ toast('Não encontrei a coluna E-mail no arquivo'); return; }
-    const cabB = linhas[hi], cab = cabB.map(norm), iE = cab.indexOf('email'), iR = cab.findIndex(c=>c.startsWith('re')&&c.includes('ponsavel')), iQ = cab.findIndex(c=>c==='equipe'||c==='time');
-    const mapa = {}, novosSis = [];
-    cabB.forEach((h,i) => { if(i<=Math.max(iE,iR) || i===iQ || !h.trim()) return;
-      const n = norm(h); const s = S.sistemas.find(x=>norm(x.nome)===n || (n==='saintrocas'&&norm(x.nome)==='sainttrocas'));
-      const nome = s ? s.nome : h.trim(); if(!s) novosSis.push(nome); mapa[nome]=i; });
-    const pos=[], comp=[];
-    linhas.slice(hi+1).forEach(l => {
-      const setor=(l[0]||'').trim(); if(!setor) return;
-      const email=(l[iE]||'').trim(), respB=(l[iR]||'').trim(), acessos={};
-      Object.entries(mapa).forEach(([n,i]) => { const v=(l[i]||'').trim(), nv=norm(v); if(!v) return;
-        acessos[n] = nv.includes('naoseaplica')?{t:'na'} : nv.includes('pelogoogle')?{t:'google'} : nv.includes('pelofretebarato')?{t:'frete'} : {t:'senha',v}; });
-      if(/trello|procon|reclame/i.test(setor)){ const g=Object.values(acessos).find(a=>a.t==='senha'); comp.push({nome:setor,quem:respB,email,senha:g?g.v:''}); return; }
-      const nr=norm(respB); let status='ativo', resp=respB;
-      if(nr.includes('vagaaberta')){ status='vaga'; resp=''; }
-      else if(nr.includes('desativad')){ status='off'; resp=respB.split('-')[0].replace(/desativad[oa]/i,'').trim(); }
-      else if(nr.includes('treinamento')){ status='trein'; resp=respB.split('-')[0].trim(); }
-      const qv = norm(l[iQ]||''), equipe = iQ<0 ? '' : (/01$|1$/.test(qv) ? 'Equipe 01' : /02$|2$/.test(qv) ? 'Equipe 02' : '');
-      pos.push({setor, equipe, resp, status, email, acessos, trocar:[], histResp:[]});
-    });
-    if(!pos.length && !comp.length){ toast('Nenhuma linha encontrada no arquivo'); return; }
-    // a importação substitui as contas compartilhadas: mantém o registro da ordem dos setores
-    if(S.ordemCfg.ordem.length) comp.push({nome:CONFIG_ORDEM, quem:JSON.stringify(S.ordemCfg.ordem), email:'', senha:''});
-    if(Object.keys(S.padraoCfg.dados).length) comp.push({nome:CONFIG_PADRAO, quem:JSON.stringify(S.padraoCfg.dados), email:'', senha:''});
-    comp.push({nome:CONFIG_LINKS, quem:JSON.stringify(S.linksCfg.dados), email:'', senha:''});
-    if(Object.keys(S.senhasCfg.dados).length) comp.push({nome:CONFIG_SENHAS, quem:JSON.stringify(S.senhasCfg.dados), email:'', senha:''});
-    abrir(`<h3>IMPORTAR PLANILHA</h3><div class="corpo">
-      <p>Encontrei <b>${pos.length}</b> posições e <b>${comp.filter(c=>!ehConfig(c)).length}</b> contas compartilhadas${novosSis.length?` e <b>${novosSis.length}</b> sistema(s) novo(s): ${esc(novosSis.join(', '))}`:''}.</p>
-      ${S.posicoes.length||S.compart.length?'<p style="color:var(--g2)">Atenção: a importação substitui as posições e contas que já estão no sistema. Sua planilha original não é alterada.</p>':''}
-    </div><div class="rodape"><button class="btn sec" onclick="fechar()">Cancelar</button><button class="btn" id="btnImp">Importar</button></div>`);
-    $('btnImp').onclick = () => salvando($('btnImp'), async () => { const d = await run('importar', pos, comp, novosSis); aplicar(d); S.visiveis={}; S.cache={}; fechar(); render(); toast(`Importado: ${pos.length} posições e ${S.compart.length} contas compartilhadas`); });
-  };
-  rd.readAsText(f, 'UTF-8');
-}
-
-/* ===== Somente leitura (Diretoria/Gerência): nenhuma edição ===== */
-['editar','editarC','ordemModal','checklist','concluir','trocarResp','novoSistema','salvar','salvarC','salvarResp','salvaOrdem'].forEach(n => {
-  const f = window[n]; if(typeof f !== 'function') return;
-  window[n] = function(){ if(leitura()){ toast('Acesso somente leitura: só a administração pode editar.'); return; } return f.apply(this, arguments); };
+document.addEventListener('click', async e => {
+  if(e.target===$('dP')) return $('dP').close();
+  const b = e.target.closest('[data-a]'); if(!b || b.disabled) return;
+  const id = b.dataset.id, p = S.pastas.find(x => x.id===(b.dataset.p||S.aberta)), a = p && (p.acessos||[]).find(x => x.id===id), k = p && p.id+'|'+id;
+  try{ switch(b.dataset.a){
+    case 'abrir': return abrirPasta(id);
+    case 'fechar': return $('dP').close();
+    case 'fecharf': return $('dF').close();
+    case 'nova': return formPasta(null);
+    case 'edpasta': return formPasta(p);
+    case 'novoac': return formAcesso(p, null);
+    case 'edac': return formAcesso(p, a);
+    case 'novosis': return formSistema(null);
+    case 'edsis': return formSistema(sisDe(id));
+    case 'novape': return formPessoa(null);
+    case 'olhof': { const i = $('fSen'), v = i.type==='password'; i.type = v?'text':'password'; b.textContent = v?'Esconder':'Mostrar'; return; }
+    case 'copu': return copiar(a.usuario, 'E-mail copiado');
+    case 'ver': if(S.vistas[k]!==undefined) delete S.vistas[k]; else { b.disabled = true; S.vistas[k] = await run('senha', p.id, id, 'ver'); setTimeout(() => { if(S.vistas[k]!==undefined){ delete S.vistas[k]; if(!S.eu.dona || S.aberta) redesenhar(); } }, 60000); } return redesenhar();
+    case 'cops': b.disabled = true; { const v = S.vistas[k]!==undefined ? S.vistas[k] : await run('senha', p.id, id, 'copiar'); await copiar(v, 'Senha copiada'); } b.disabled = false; return;
+    case 'tirar': if(!certeza(b)) return; trocar(await run('tirarAcesso', p.id, id)); $('dF').close(); desenharPasta(); return toast('Acesso tirado da pasta');
+    case 'expasta': if(!certeza(b)) return; trocar(await run('excluirPasta', id, true)); $('dF').close(); $('dP').close(); gradePastas(); return toast('Pasta excluída. Dá para recuperar no fim da lista.');
+    case 'recuperar': b.disabled = true; trocar(await run('excluirPasta', id, false)); return gradePastas();
+    case 'tirape': if(!certeza(b)) return; S.equipe = await run('salvarPessoa', id, true); return telaEquipe();
+  } }catch(er){ b.disabled = false; if($('dF').open) $('fErro').textContent = er.message; else toast(er.message); }
 });
 
-/* ===== Início ===== */
-(async function iniciar(){
+(async () => {
   try{ S.token = localStorage.getItem('sc-token') || ''; }catch(_){}
-  if(!S.token){ bloqueio('ENTRE PELO SAINT CENTER','O módulo Acessos usa o mesmo login do Saint Center.',true); return; }
-  try{ aplicar(await call('carregar', S.token)); render(); }
-  catch(e){
-    if(/n[aã]o tem acesso/i.test(e.message)) bloqueio('ACESSO RESTRITO','Este módulo é exclusivo da coordenação e da supervisão.');
-    else if(/sess[aã]o expirou/i.test(e.message)) bloqueio('SESSÃO EXPIRADA','Entre de novo pelo Saint Center.',true);
-    else bloqueio('NÃO FOI POSSÍVEL CARREGAR', e.message);
-  }
+  if(!S.token) return aviso('Entre pelo Saint Center','O Acessos usa o mesmo login do Saint Center.',true);
+  try{ const d = await run('carregar'); Object.assign(S, {eu:d.eu, sistemas:d.sistemas||[], pastas:d.pastas||[], equipe:d.equipe||[]}); render(); }
+  catch(e){ aviso('Não foi possível abrir', e.message, /sess[aã]o/i.test(e.message)); }
 })();
+}
 </script>
 </body>
 </html>
