@@ -163,7 +163,11 @@ function listaAcessos(p){
       <div class="campo"><span class="rot">Senha</span>${a.tem?`<span>${v!==undefined?esc(v):'••••••••'}</span><button type="button" class="ic" data-a="ver" ${d} aria-label="${v!==undefined?'Esconder':'Mostrar'} senha" title="${v!==undefined?'Esconder':'Mostrar'} senha">${SVG.olho}</button><button type="button" class="ic" data-a="cops" ${d} aria-label="Copiar senha" title="Copiar senha">${SVG.copia}</button>`:'<span class="mut">Sem senha</span>'}</div>
       <div class="ed">${S.eu.dona?`<button type="button" class="ic" data-a="edac" ${d} aria-label="Editar acesso ${nome}" title="Editar">${SVG.lapis}</button>`:''}</div></div>`; }).join('')}</div>`;
 }
-const opResp = v => { const l = S.equipe.map(e => e.nome); if(v && !l.includes(v)) l.push(v); return `<option value="">Sem responsável</option>${l.sort((a,b)=>a.localeCompare(b,'pt-BR')).map(n => `<option ${n===v?'selected':''}>${esc(n)}</option>`).join('')}<option value="+">Outro nome…</option>`; };
+/* quem tem login ativo no Saint Center aparece sozinho; logins de posto (Suporte 3, Rastreio 2…) não são pessoas */
+function nomesDoCenter(){
+  return (S.logins||[]).map(x => String(x.nome||'').split('|').pop().split(' - ')[0].trim()).filter(n => n && !/\d$/.test(n) && !/^(suporte|rastreio|lider|customer)\b/.test(norm(n)));
+}
+const opResp = v => { const l = S.equipe.map(e => e.nome); nomesDoCenter().forEach(n => { if(!l.some(x => norm(x)===norm(n))) l.push(n); }); if(v && !l.includes(v)) l.push(v); return `<option value="">Sem responsável</option>${l.sort((a,b)=>a.localeCompare(b,'pt-BR')).map(n => `<option ${n===v?'selected':''}>${esc(n)}</option>`).join('')}<option value="+">Outro nome…</option>`; };
 function desenharPasta(){
   const p = S.pastas.find(x => x.id===S.aberta); if(!p) return $('dP').close();
   $('dPc').innerHTML = `<div class="cab"><div><h2>${esc(p.nome)}</h2><div class="mut" style="margin-top:4px">${p.email?esc(p.email):'Sem e-mail'}<br>${p.login?`Aberta por quem entra no Saint Center como <b style="font-weight:400;color:#000">${esc(p.login)}</b>`:'Ainda sem login do Saint Center: só você vê esta pasta'}</div></div><button type="button" class="btn sec min" data-a="fechar">Fechar</button></div>
@@ -178,7 +182,8 @@ function desenharPasta(){
 }
 async function mudarResp(p, nome){
   const tinha = p.resp, senhas = (p.acessos||[]).some(a => a.tem);
-  try{ trocar(await run('salvarPasta', {id:p.id, resp:nome})); toast(tinha && nome && tinha!==nome && senhas ? 'Responsável trocado. Lembre de trocar as senhas desta pasta.' : 'Responsável salvo'); }
+  try{ if(nome && !S.equipe.some(e => norm(e.nome)===norm(nome))) S.equipe = await run('salvarPessoa', nome, false);
+    trocar(await run('salvarPasta', {id:p.id, resp:nome})); toast(tinha && nome && tinha!==nome && senhas ? 'Responsável trocado. Lembre de trocar as senhas desta pasta.' : 'Responsável salvo'); }
   catch(e){ toast(e.message); }
   desenharPasta(); if(S.aba==='pastas') gradePastas();
 }
@@ -253,7 +258,7 @@ function telaSistemas(){
   $('app').innerHTML = `<div class="barra"><p class="mut cresce">Cadastre o link uma única vez. Em sistema geral, como Reclame Aqui e Appmax, o login e a senha também: ao liberar em uma pasta, já vai tudo junto.</p><button type="button" class="btn" data-a="novosis">Novo sistema</button></div><div class="lista">${l.map(s => `<div class="item ${s.ativo===false?'off':''}"><span style="flex:0 1 180px">${esc(s.nome)}${s.ativo===false?' <span class="mut">fora de uso</span>':''}</span><span class="cresce">${s.link?`<a class="lnk" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">${esc(s.link)}</a>`:'<span class="mut">Sem link</span>'}${s.geral?`<br><span class="mut">Login geral: ${esc(s.usuario||'sem usuário')}${s.tem?'':' · sem senha'} · ${(n => n===1?'1 pasta':n+' pastas')(S.pastas.filter(p => !p.fora && (p.acessos||[]).some(a => a.sis===s.id)).length)}</span>`:''}</span><button type="button" class="btn sec min" data-a="edsis" data-id="${esc(s.id)}">${s.link||s.geral?'Editar':'Incluir link'}</button></div>`).join('')}</div>`;
 }
 function telaEquipe(){
-  $('app').innerHTML = `<div class="barra"><p class="mut cresce">Nomes que aparecem para escolher como responsável de uma pasta.</p><button type="button" class="btn" data-a="novape">Novo responsável</button></div>${S.equipe.length?`<div class="lista">${S.equipe.slice().sort(porNome).map(e => { const ps = S.pastas.filter(p => !p.fora && p.resp===e.nome).sort(porNome).map(p=>p.nome); return `<div class="item"><span style="flex:0 1 180px">${esc(e.nome)}</span><span class="cresce mut">${ps.length?esc(ps.join(', ')):'Sem pasta'}</span><button type="button" class="btn sec min" data-a="tirape" data-id="${esc(e.nome)}">Tirar da lista</button></div>`; }).join('')}</div>`:'<div class="vazio">Nenhum nome ainda.</div>'}`;
+  $('app').innerHTML = `<div class="barra"><p class="mut cresce">Quem tem acesso ao Saint Center já aparece sozinho para escolher como responsável. Inclua aqui só quem não tem login com o próprio nome.</p><button type="button" class="btn" data-a="novape">Novo responsável</button></div>${S.equipe.length?`<div class="lista">${S.equipe.slice().sort(porNome).map(e => { const ps = S.pastas.filter(p => !p.fora && p.resp===e.nome).sort(porNome).map(p=>p.nome); return `<div class="item"><span style="flex:0 1 180px">${esc(e.nome)}</span><span class="cresce mut">${ps.length?esc(ps.join(', ')):'Sem pasta'}</span><button type="button" class="btn sec min" data-a="tirape" data-id="${esc(e.nome)}">Tirar da lista</button></div>`; }).join('')}</div>`:'<div class="vazio">Nenhum nome ainda.</div>'}`;
 }
 async function telaHist(){
   $('app').innerHTML = '<div class="vazio">Carregando…</div>'; let l;
@@ -297,7 +302,8 @@ document.addEventListener('click', async e => {
 (async () => {
   try{ S.token = localStorage.getItem('sc-token') || ''; }catch(_){}
   if(!S.token) return aviso('Entre pelo Saint Center','O Acessos usa o mesmo login do Saint Center.',true);
-  try{ const d = await run('carregar'); Object.assign(S, {eu:d.eu, sistemas:d.sistemas||[], pastas:d.pastas||[], equipe:d.equipe||[]}); render(); }
+  try{ const d = await run('carregar'); Object.assign(S, {eu:d.eu, sistemas:d.sistemas||[], pastas:d.pastas||[], equipe:d.equipe||[]}); render();
+    if(S.eu.dona) carregarLogins().then(() => { const s = $('pResp'); if(s && !s.disabled && s!==document.activeElement) s.innerHTML = opResp((S.pastas.find(x => x.id===S.aberta)||{}).resp||''); }).catch(() => {}); }
   catch(e){ aviso('Não foi possível abrir', e.message, /sess[aã]o/i.test(e.message)); }
 })();
 }
