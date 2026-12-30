@@ -4,6 +4,8 @@
    Login: usa a sessão do Saint Center (mesmo token).
    Senhas: gravadas criptografadas na planilha; a chave fica nas Propriedades do script. A tela só recebe uma senha
    quando a pessoa clica para ver ou copiar.
+   Sistema GERAL (Reclame Aqui, Appmax…): login e senha únicos, guardados no próprio sistema. A pasta guarda só a liberação;
+   trocar a senha geral vale na hora para todas as pastas liberadas.
    Para atualizar: cole tudo, salve e vá em Implantar > Gerenciar implantações > lápis > Nova versão > Implantar. */
 
 const SC_API = 'https://script.google.com/macros/s/AKfycbyWR9ceeCuNbgk_yjyzn-8mCQwCgpSVpFrn3gvsS2HGniMxP14pNNmVIRXLGqP8_F3g/exec';
@@ -115,11 +117,16 @@ function pastaDe(eu, id){
   return p;
 }
 /* tira as senhas antes de mandar para a tela */
-function semSenha(p){
+function semSenha(p, l){
+  l = l || sistemas();
   const c = Object.assign({}, p); delete c.tirados;
-  c.acessos = (p.acessos || []).map(a => ({ id:a.id, sis:a.sis, usuario:a.usuario, tem:!!a.senha }));
+  c.acessos = (p.acessos || []).map(a => {
+    const s = l.find(x => x.id === a.sis);
+    return s && s.geral ? { id:a.id, sis:a.sis, usuario:s.usuario || '', tem:!!s.senha, geral:true } : { id:a.id, sis:a.sis, usuario:a.usuario, tem:!!a.senha };
+  });
   return c;
 }
+function sisSemSenha(s){ const c = Object.assign({}, s); delete c.senha; c.tem = !!(s.geral && s.senha); if(!s.geral) delete c.usuario; return c; }
 function sistemas(){
   let l = ler('Sistemas');
   if(!l.length){ l = SISTEMAS_INICIAIS.map((n,i) => ({ id:'s'+(i+1), nome:n, ativo:true, ordem:i })); l.forEach(s => gravar('Sistemas', s)); }
@@ -130,10 +137,10 @@ function sistemas(){
 const API = {
   carregar(eu){
     const todas = ler('Pastas'), pastas = todas.filter(p => podeVer(eu, p));
-    let sis = sistemas();
+    const tds = sistemas(); let sis = tds;
     if(!eu.dona){ const usados = {}; pastas.forEach(p => (p.acessos || []).forEach(a => usados[a.sis] = 1)); sis = sis.filter(s => usados[s.id]); }
     return {
-      eu, versao:2, sistemas:sis, pastas:pastas.map(semSenha),
+      eu, versao:3, sistemas:sis.map(sisSemSenha), pastas:pastas.map(p => semSenha(p, tds)),
       equipe: eu.dona ? ler('Equipe').filter(x => !x.fora) : [],
       // nome e setor do time, usados pela Agenda e por Pessoas e acessos (sem e-mail e sem senha)
       posicoes: eu.dona || eu.gestao ? todas.filter(p => !p.fora && p.resp).map(p => ({ id:p.id, setor:p.grupo, resp:p.resp, status:'ativo' })) : [],
@@ -146,7 +153,15 @@ const API = {
     if(!a) throw new Error('Acesso não encontrado.');
     const s = sistemas().find(x => x.id === a.sis);
     registrar(eu, acao === 'copiar' ? 'Copiou senha' : 'Viu senha', p.nome + ' · ' + (s ? s.nome : ''));
-    return decifra(a.senha);
+    return decifra(s && s.geral ? s.senha : a.senha);
+  },
+
+  /* senha geral de um sistema, vista na aba Sistemas e links */
+  senhaSistema(eu, id){
+    soDona(eu);
+    const s = sistemas().find(x => x.id === String(id)); if(!s || !s.geral) throw new Error('Sistema não encontrado.');
+    registrar(eu, 'Viu senha', s.nome + ' · senha geral');
+    return decifra(s.senha);
   },
 
   salvarPasta(eu, d){
@@ -176,9 +191,12 @@ const API = {
       const s = sistemas().find(x => x.id === String(d.sis)); if(!s) throw new Error('Escolha o sistema.');
       let a = d.id ? p.acessos.find(x => x.id === String(d.id)) : null;
       if(d.id && !a) throw new Error('Acesso não encontrado.');
+      if(s.geral && p.acessos.some(x => x !== a && x.sis === s.id)) throw new Error(s.nome + ' já está liberado nesta pasta.');
       const novo = !a; if(novo){ a = { id:novoId('a') }; p.acessos.push(a); }
-      a.sis = s.id; a.usuario = txt(d.usuario, 200);
-      if(typeof d.senha === 'string' && d.senha !== '') a.senha = cifra(d.senha.slice(0, 500)); // vazia = mantém a atual
+      a.sis = s.id;
+      if(s.geral){ if(novo) a.usuario = ''; } // login e senha vêm do sistema
+      else a.usuario = txt(d.usuario, 200);
+      if(!s.geral && typeof d.senha === 'string' && d.senha !== '') a.senha = cifra(d.senha.slice(0, 500)); // vazia = mantém a atual
       gravar('Pastas', p);
       registrar(eu, novo ? 'Incluiu acesso' : 'Editou acesso', p.nome + ' · ' + s.nome);
       return semSenha(p);
@@ -220,8 +238,13 @@ const API = {
       const s = d.id ? l.find(x => x.id === String(d.id)) : { id:novoId('s'), ordem:l.length };
       if(!s) throw new Error('Sistema não encontrado.');
       const novo = !d.id; s.nome = nome; s.link = url(d.link); s.ativo = d.ativo !== false;
-      gravar('Sistemas', s); registrar(eu, novo ? 'Incluiu sistema' : 'Editou sistema', s.nome);
-      return s;
+      if(d.geral !== undefined) s.geral = !!d.geral;
+      if(s.geral){
+        if(d.usuario !== undefined) s.usuario = txt(d.usuario, 200);
+        if(typeof d.senha === 'string' && d.senha !== '') s.senha = cifra(d.senha.slice(0, 500)); // vazia = mantém a atual
+      }
+      gravar('Sistemas', s); registrar(eu, novo ? 'Incluiu sistema' : 'Editou sistema', s.nome + (s.geral ? ' · login geral' : ''));
+      return sisSemSenha(s);
     });
   },
 
