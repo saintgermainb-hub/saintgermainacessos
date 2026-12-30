@@ -102,6 +102,7 @@ const SVG = {
   copia:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
   lapis:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'
 };
+const GRUPOS = ['Diretoria','Gerência','Supervisão','CS','Suporte','Rastreio'];
 const S = { token:'', eu:null, sistemas:[], pastas:[], equipe:[], logins:null, aba:'pastas', q:'', aberta:'', vistas:{} };
 
 function toast(t){ const e = $('toast'); e.textContent = t; try{ e.hidePopover(); }catch(_){} try{ e.showPopover(); }catch(_){} e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => { e.classList.remove('on'); setTimeout(() => { try{ e.hidePopover(); }catch(_){} }, 250); }, 2800); }
@@ -146,7 +147,7 @@ function telaPastas(){
 }
 function gradePastas(){
   const q = norm(S.q), vivas = S.pastas.filter(p => !p.fora), l = vivas.filter(p => !q || norm(p.nome+' '+(p.resp||'')).includes(q)).sort(porNome);
-  const ordem = ['Supervisão','Suporte','Rastreio'], pos = g => { const i = ordem.indexOf(g); return i<0 ? 99 : i; };
+  const ordem = GRUPOS, pos = g => { const i = ordem.indexOf(g); return i<0 ? 99 : i; };
   const gs = [...new Set(l.map(p => p.grupo))].sort((a,b) => pos(a)-pos(b) || a.localeCompare(b,'pt-BR'));
   const fora = S.pastas.filter(p => p.fora).sort(porNome);
   $('lp').innerHTML = (gs.map(g => `<section class="grupo"><h3>${esc(g)}</h3><div class="pastas">${l.filter(p => p.grupo===g).map(p => `<button type="button" class="pasta ${p.resp?'':'vaga'}" data-a="abrir" data-id="${esc(p.id)}"><b>${esc(p.nome)}</b><span>${p.resp?esc(p.resp):'Sem responsável'}</span></button>`).join('')}</div></section>`).join('')
@@ -157,7 +158,7 @@ function listaAcessos(p){
   const l = (p.acessos||[]).map(a => ({a, s:sisDe(a.sis)})).sort((x,y) => porNome(x.s||{nome:''}, y.s||{nome:''}));
   if(!l.length) return `<div class="vazio">${S.eu.dona?'Nenhum acesso nesta pasta. Clique em Adicionar acesso.':'Nenhum acesso cadastrado na sua pasta ainda.'}</div>`;
   return `<div class="lista">${l.map(({a,s}) => { const k = p.id+'|'+a.id, v = S.vistas[k], nome = s?esc(s.nome):'Sistema removido', d = `data-p="${esc(p.id)}" data-id="${esc(a.id)}"`;
-    return `<div class="ac"><div class="nm">${s&&s.link?`<a class="lnk" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer" title="Abrir ${esc(s.link)}">${nome} ↗</a>`:nome}</div>
+    return `<div class="ac"><div class="nm">${s&&s.link?`<a class="lnk" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer" title="Abrir ${esc(s.link)}">${nome} ↗</a>`:nome}${a.geral?'<div class="mut">Login geral</div>':''}</div>
       <div class="campo"><span class="rot">E-mail</span><span>${a.usuario?esc(a.usuario):'<span class="mut">Sem e-mail</span>'}</span>${a.usuario?`<button type="button" class="ic" data-a="copu" ${d} aria-label="Copiar e-mail" title="Copiar e-mail">${SVG.copia}</button>`:''}</div>
       <div class="campo"><span class="rot">Senha</span>${a.tem?`<span>${v!==undefined?esc(v):'••••••••'}</span><button type="button" class="ic" data-a="ver" ${d} aria-label="${v!==undefined?'Esconder':'Mostrar'} senha" title="${v!==undefined?'Esconder':'Mostrar'} senha">${SVG.olho}</button><button type="button" class="ic" data-a="cops" ${d} aria-label="Copiar senha" title="Copiar senha">${SVG.copia}</button>`:'<span class="mut">Sem senha</span>'}</div>
       <div class="ed">${S.eu.dona?`<button type="button" class="ic" data-a="edac" ${d} aria-label="Editar acesso ${nome}" title="Editar">${SVG.lapis}</button>`:''}</div></div>`; }).join('')}</div>`;
@@ -200,17 +201,19 @@ async function liberarMenu(login){
   await pedir(SC_API,'salvarPessoa',[{loginOriginal:p.login,nome:p.nome,login:p.login,email:p.email||'',cargo:p.cargo||'',centerAdmin:!!p.centerAdmin,ativo:p.ativo!==false,perms:Object.assign({},p.perms,{acessos:'equipe'}),senhaInicial:'',enviarEmail:false}]);
 }
 async function formPasta(p){
-  const gs = [...new Set(['Supervisão','Suporte','Rastreio', ...S.pastas.map(x => x.grupo)])];
+  const gs = [...new Set([...GRUPOS, ...S.pastas.filter(x => !x.fora || x===p).map(x => x.grupo).filter(Boolean)])];
   rodape(p?`<button type="button" class="txt perigo esq" data-a="expasta" data-id="${esc(p.id)}">Excluir pasta</button>`:'');
   form(`<h2>${p?'Editar pasta':'Nova pasta'}</h2><div class="form"><div class="duas"><label>Nome da pasta<input id="fNome" required maxlength="80" placeholder="Suporte 16" value="${esc(p?p.nome:'')}"></label>
-    <label>Grupo<input id="fGrupo" list="lg" maxlength="60" placeholder="Suporte" value="${esc(p?p.grupo:'')}"><datalist id="lg">${gs.map(g=>`<option>${esc(g)}</option>`).join('')}</datalist></label></div>
+    <label>Grupo<select id="fGrupo" required><option value="">Escolha</option>${gs.map(g=>`<option ${p&&p.grupo===g?'selected':''}>${esc(g)}</option>`).join('')}<option value="+">Outro grupo…</option></select></label></div>
+    <label id="fGNl" hidden>Nome do novo grupo<input id="fGN" maxlength="60"></label>
     <label>E-mail do acesso<input id="fEmail" type="email" autocomplete="off" maxlength="160" value="${esc(p?p.email:'')}"></label>
     <label>Login do Saint Center que abre esta pasta<select id="fLogin"><option value="${esc(p?p.login||'':'')}">Carregando…</option></select><span class="mut">Quem entra com esse login vê só esta pasta.</span></label></div>`,
   async () => {
-    const login = $('fLogin').value, r = await run('salvarPasta', {id:p?p.id:undefined, nome:$('fNome').value, grupo:$('fGrupo').value, email:$('fEmail').value, login});
+    const login = $('fLogin').value, r = await run('salvarPasta', {id:p?p.id:undefined, nome:$('fNome').value, grupo:$('fGrupo').value==='+'?$('fGN').value:$('fGrupo').value, email:$('fEmail').value, login});
     trocar(r); if(login && login!==S.eu.login) await liberarMenu(login).catch(() => toast('Pasta salva. Libere o Acessos para esse login em Pessoas e acessos.'));
     if(S.aba==='pastas') gradePastas(); if(S.aberta) desenharPasta(); else abrirPasta(r.id);
   });
+  $('fGrupo').onchange = () => { const o = $('fGrupo').value==='+'; $('fGNl').hidden = !o; $('fGN').required = o; if(o) $('fGN').focus(); };
   try{
     await carregarLogins(); const at = p ? p.login||'' : '';
     $('fLogin').innerHTML = `<option value="">Nenhum por enquanto</option>` + S.logins.map(x => `<option value="${esc(x.login)}" ${x.login===at?'selected':''}>${esc(x.login)} · ${esc(x.nome)}</option>`).join('');
@@ -220,19 +223,26 @@ async function formPasta(p){
 function formAcesso(p, a){
   const l = S.sistemas.filter(s => s.ativo!==false || (a && a.sis===s.id)).sort(porNome);
   rodape(a?`<button type="button" class="txt perigo esq" data-a="tirar" data-p="${esc(p.id)}" data-id="${esc(a.id)}">Tirar da pasta</button>`:'');
-  form(`<h2>${a?'Editar acesso':'Adicionar acesso'}</h2><p class="mut">${esc(p.nome)}</p><div class="form"><label>Sistema<select id="fSis" required><option value="">Escolha</option>${l.map(s=>`<option value="${esc(s.id)}" ${a&&a.sis===s.id?'selected':''}>${esc(s.nome)}</option>`).join('')}</select><span class="mut" id="fLink"></span></label>
-    <label>E-mail ou usuário de acesso<input id="fUsu" autocomplete="off" maxlength="200" value="${esc(a?a.usuario:p.email||'')}"></label>
-    <label>Senha<span class="linha2"><input id="fSen" type="password" autocomplete="new-password" maxlength="500" placeholder="${a&&a.tem?'Deixe vazio para manter a atual':''}"><button type="button" class="btn sec" data-a="olhof">Mostrar</button></span></label></div>`,
+  form(`<h2>${a?'Editar acesso':'Adicionar acesso'}</h2><p class="mut">${esc(p.nome)}</p><div class="form"><label>Sistema<select id="fSis" required><option value="">Escolha</option>${l.map(s=>`<option value="${esc(s.id)}" ${a&&a.sis===s.id?'selected':''}>${esc(s.nome)}${s.geral?' (geral)':''}</option>`).join('')}</select><span class="mut" id="fLink"></span></label>
+    <div class="form" id="fProp"><label>E-mail ou usuário de acesso<input id="fUsu" autocomplete="off" maxlength="200" value="${esc(a?a.usuario:p.email||'')}"></label>
+    <label>Senha<span class="linha2"><input id="fSen" type="password" autocomplete="new-password" maxlength="500" placeholder="${a&&a.tem?'Deixe vazio para manter a atual':''}"><button type="button" class="btn sec" data-a="olhof">Mostrar</button></span></label></div></div>`,
   async () => { const sis = $('fSis').value; if(!sis) throw new Error('Escolha o sistema.');
     trocar(await run('salvarAcesso', p.id, {id:a?a.id:undefined, sis, usuario:$('fUsu').value, senha:$('fSen').value})); if(a) delete S.vistas[p.id+'|'+a.id]; desenharPasta(); toast('Acesso salvo'); });
-  const mostra = () => { const s = sisDe($('fSis').value); $('fLink').textContent = !s ? 'O link vem da aba Sistemas e links.' : s.link || 'Este sistema ainda não tem link. Inclua na aba Sistemas e links.'; };
+  const mostra = () => { const s = sisDe($('fSis').value), g = !!(s && s.geral); $('fProp').hidden = g;
+    if(g){ $('fLink').textContent = s.tem ? `Login geral: ${s.usuario||'sem usuário'}. O login e a senha já vão junto.` : 'Sistema geral ainda sem senha. Inclua na aba Sistemas e links.'; return; }
+    $('fLink').textContent = !s ? 'O link vem da aba Sistemas e links.' : s.link || 'Este sistema ainda não tem link. Inclua na aba Sistemas e links.'; };
   $('fSis').onchange = mostra; mostra();
 }
 function formSistema(s){
   rodape();
   form(`<h2>${s?'Editar sistema':'Novo sistema'}</h2><div class="form"><label>Nome<input id="fNome" required maxlength="80" value="${esc(s?s.nome:'')}"></label><label>Link de acesso<input id="fUrl" maxlength="600" inputmode="url" placeholder="https://" value="${esc(s?s.link||'':'')}"><span class="mut">Você cadastra uma vez. O link aparece em todas as pastas que usam este sistema.</span></label>
+    <label>Tipo de login<select id="fGeral"><option value="0">Individual: cada pasta tem o seu login e senha</option><option value="1" ${s&&s.geral?'selected':''}>Geral: um login e senha para todos</option></select></label>
+    <div class="form" id="fGer" hidden><label>E-mail ou usuário geral<input id="fUsu" autocomplete="off" maxlength="200" value="${esc(s?s.usuario||'':'')}"></label>
+    <label>Senha geral<span class="linha2"><input id="fSen" type="password" autocomplete="new-password" maxlength="500" placeholder="${s&&s.tem?'Deixe vazio para manter a atual':''}"><button type="button" class="btn sec" data-a="${s&&s.tem?'vergeral':'olhof'}" data-id="${esc(s?s.id:'')}">Mostrar</button></span><span class="mut">Quando você libera este sistema em uma pasta, o login e a senha já vão junto. Se trocar aqui, troca para todos.</span></label></div>
     ${s?`<label>Situação<select id="fAt"><option value="1">Em uso</option><option value="0" ${s.ativo===false?'selected':''}>Fora de uso (não aparece para novos acessos)</option></select></label>`:''}</div>`,
-  async () => { const r = await run('salvarSistema', {id:s?s.id:undefined, nome:$('fNome').value, link:$('fUrl').value, ativo:s?$('fAt').value==='1':true}); const i = S.sistemas.findIndex(x=>x.id===r.id); if(i<0) S.sistemas.push(r); else S.sistemas[i]=r; render(); toast('Sistema salvo'); });
+  async () => { const r = await run('salvarSistema', {id:s?s.id:undefined, nome:$('fNome').value, link:$('fUrl').value, ativo:s?$('fAt').value==='1':true, geral:$('fGeral').value==='1', usuario:$('fUsu').value, senha:$('fSen').value}); const i = S.sistemas.findIndex(x=>x.id===r.id); if(i<0) S.sistemas.push(r); else S.sistemas[i]=r;
+    const d = await run('carregar').catch(() => null); if(d){ S.pastas = d.pastas||[]; S.sistemas = d.sistemas||[]; } render(); toast('Sistema salvo'); });
+  const tipo = () => $('fGer').hidden = $('fGeral').value!=='1'; $('fGeral').onchange = tipo; tipo();
 }
 function formPessoa(depois){
   rodape(); form(`<h2>Novo responsável</h2><div class="form"><label>Nome<input id="fNome" required maxlength="80"></label></div>`,
@@ -240,7 +250,7 @@ function formPessoa(depois){
 }
 function telaSistemas(){
   const l = S.sistemas.slice().sort((a,b) => (a.ativo===false)-(b.ativo===false) || porNome(a,b));
-  $('app').innerHTML = `<div class="barra"><p class="mut cresce">Cadastre o link uma única vez. Ao escolher o sistema dentro de uma pasta, o link já vem junto.</p><button type="button" class="btn" data-a="novosis">Novo sistema</button></div><div class="lista">${l.map(s => `<div class="item ${s.ativo===false?'off':''}"><span style="flex:0 1 180px">${esc(s.nome)}${s.ativo===false?' <span class="mut">fora de uso</span>':''}</span><span class="cresce">${s.link?`<a class="lnk" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">${esc(s.link)}</a>`:'<span class="mut">Sem link</span>'}</span><button type="button" class="btn sec min" data-a="edsis" data-id="${esc(s.id)}">${s.link?'Editar':'Incluir link'}</button></div>`).join('')}</div>`;
+  $('app').innerHTML = `<div class="barra"><p class="mut cresce">Cadastre o link uma única vez. Em sistema geral, como Reclame Aqui e Appmax, o login e a senha também: ao liberar em uma pasta, já vai tudo junto.</p><button type="button" class="btn" data-a="novosis">Novo sistema</button></div><div class="lista">${l.map(s => `<div class="item ${s.ativo===false?'off':''}"><span style="flex:0 1 180px">${esc(s.nome)}${s.ativo===false?' <span class="mut">fora de uso</span>':''}</span><span class="cresce">${s.link?`<a class="lnk" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">${esc(s.link)}</a>`:'<span class="mut">Sem link</span>'}${s.geral?`<br><span class="mut">Login geral: ${esc(s.usuario||'sem usuário')}${s.tem?'':' · sem senha'} · ${(n => n===1?'1 pasta':n+' pastas')(S.pastas.filter(p => !p.fora && (p.acessos||[]).some(a => a.sis===s.id)).length)}</span>`:''}</span><button type="button" class="btn sec min" data-a="edsis" data-id="${esc(s.id)}">${s.link||s.geral?'Editar':'Incluir link'}</button></div>`).join('')}</div>`;
 }
 function telaEquipe(){
   $('app').innerHTML = `<div class="barra"><p class="mut cresce">Nomes que aparecem para escolher como responsável de uma pasta.</p><button type="button" class="btn" data-a="novape">Novo responsável</button></div>${S.equipe.length?`<div class="lista">${S.equipe.slice().sort(porNome).map(e => { const ps = S.pastas.filter(p => !p.fora && p.resp===e.nome).sort(porNome).map(p=>p.nome); return `<div class="item"><span style="flex:0 1 180px">${esc(e.nome)}</span><span class="cresce mut">${ps.length?esc(ps.join(', ')):'Sem pasta'}</span><button type="button" class="btn sec min" data-a="tirape" data-id="${esc(e.nome)}">Tirar da lista</button></div>`; }).join('')}</div>`:'<div class="vazio">Nenhum nome ainda.</div>'}`;
@@ -273,10 +283,11 @@ document.addEventListener('click', async e => {
     case 'edsis': return formSistema(sisDe(id));
     case 'novape': return formPessoa(null);
     case 'olhof': { const i = $('fSen'), v = i.type==='password'; i.type = v?'text':'password'; b.textContent = v?'Esconder':'Mostrar'; return; }
+    case 'vergeral': { const i = $('fSen'); if(i.type==='password' && !i.value){ b.disabled = true; i.value = await run('senhaSistema', id); b.disabled = false; } const v = i.type==='password'; i.type = v?'text':'password'; b.textContent = v?'Esconder':'Mostrar'; return; }
     case 'copu': return copiar(a.usuario, 'E-mail copiado');
     case 'ver': if(S.vistas[k]!==undefined) delete S.vistas[k]; else { b.disabled = true; S.vistas[k] = await run('senha', p.id, id, 'ver'); setTimeout(() => { if(S.vistas[k]!==undefined){ delete S.vistas[k]; if(!S.eu.dona || S.aberta) redesenhar(); } }, 60000); } return redesenhar();
     case 'cops': b.disabled = true; { const v = S.vistas[k]!==undefined ? S.vistas[k] : await run('senha', p.id, id, 'copiar'); await copiar(v, 'Senha copiada'); } b.disabled = false; return;
-    case 'tirar': if(!certeza(b)) return; trocar(await run('tirarAcesso', p.id, id)); $('dF').close(); desenharPasta(); return toast('Acesso tirado da pasta');
+    case 'tirar': if(!certeza(b)) return; trocar(await run('tirarAcesso', p.id, id)); $('dF').close(); desenharPasta(); return toast(a.geral && a.tem ? 'Acesso tirado. A senha é a mesma para todos: troque se a pessoa não deve mais entrar.' : 'Acesso tirado da pasta');
     case 'expasta': if(!certeza(b)) return; trocar(await run('excluirPasta', id, true)); $('dF').close(); $('dP').close(); gradePastas(); return toast('Pasta excluída. Dá para recuperar no fim da lista.');
     case 'recuperar': b.disabled = true; trocar(await run('excluirPasta', id, false)); return gradePastas();
     case 'tirape': if(!certeza(b)) return; S.equipe = await run('salvarPessoa', id, true); return telaEquipe();
